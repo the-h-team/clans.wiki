@@ -1,6 +1,7 @@
 == Permissions List ==
 
 === clanspro.create ===
+{{{create <clanName> | <password>}}}
 This permission allows players to create clans.
 
 === clanspro.password ===
