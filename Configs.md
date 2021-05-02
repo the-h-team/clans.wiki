@@ -1,1 +1,4 @@
-View the configs
+## General Configuration
+```yaml
+###Stuff and things go here
+```
