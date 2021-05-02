@@ -30,4 +30,8 @@ This permission allows clan members to kick members from clan. (Dependent on the
 
 === clanspro.war ===
 **Syntax:** {{{/clan war <clanName> | <seconds>}}}\\
-This permission puts a clan into war with another clan as long as they're mode inst in peace
+This permission puts a clan into war with another clan as long as they're mode inst in peace. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+
+=== clanspro.peace ===
+**Syntax:** {{{/clan peace <clanName>}}}\\
+This permission allows clan members to set the clan mode. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
