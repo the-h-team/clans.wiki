@@ -5,6 +5,7 @@
 This permission allows players to create clans.
 
 === clanspro.password ===
+{{{password <newPass>}}}
 This permission is for enabling the ability for clan owners to make their clans join-able with a password
 
 === clanspro.leave ===
