@@ -26,7 +26,7 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 | Translative capability | You can configure and format the plugins messages to your any language of choice!  |
 | [[Configurable GUI|GUI]] | The server roster list GUI is completely customizable. |
 | [[Api Structure|API]] | For develoipers the structure is very similar to the ClansFree but more complete. |
-| Blacklisting | Block specific racial clan names and take action based apon the word, or block colorcodes from being used suck as &k. |
+| Blacklisting | Block specific racial clan names and take action based apon the word, or block color codes from being used suck as **&k** |
 | [[PvP Modes|PvP Modes]] | Configurable PvP modes. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
