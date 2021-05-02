@@ -18,8 +18,12 @@ This permission allows players to join.
 
 === clanspro.invite ===
 **Syntax:** {{{/clan invite <playerName>}}}\\
-This permission allows clans members to invite other players. (Dependent on the configured clearance section of the [[Configs|Configs]])
+This permission allows clans members to invite other players. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
 === clanspro.block ===
 **Syntax:** {{{/clan block <playerName>}}}\\
 This permission allows players to block a person from spamming them with clan invites. The block feature resets each server restart and does not remember who got blocked.
+
+=== clanspro.block ===
+**Syntax:** {{{/clan kick <playerName>}}}
+This permission allows clan members to kick members from clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
