@@ -28,7 +28,7 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 | [[Api Structure|API]] | For develoipers the structure is very similar to the ClansFree but more complete. |
 | Blacklisting | Block specific racial clan names and take action based apon the word, or block color codes from being used suck as **&k** |
 | [[PvP Modes|PvP Modes]] | Configurable PvP modes. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| Colors | ClansPro has both hex and regular & color codes! |
+| [[Bounties|Bounty]] | Place bounties on specific players and let your clan members claim the prize! |
+| [[Placeholders|Variables]] | Placeholders are great c: |
 | _____________________
