@@ -1,3 +1,3 @@
 === How borders work ===
 {{https://raw.githubusercontent.com/the-h-team/ClansPro/main/40ecb6f50917a508383d563956263b75.gif}}
-This is the beauty
+//This is the beauty
