@@ -22,6 +22,13 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 * [[Dynmap|Dynmap]]
 === Features ===
 | [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Boarders|Boarders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
+| Included Addons | Every addon currently available for use at all times. (e.g., The dynmap addon will register automatically once Dynmap is detected in your plugins.) |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | _____________________
