@@ -1,7 +1,7 @@
 === Welcome to the ClansPro wiki! ===
 ----
 === Overview ===
-ClansPro is a premium alternative to factions with unique features & chunk based claiming.
+ClansPro is a premium alternative to Factions with unique features & chunk based claiming.
 === Dependencies ===
 * [[Labyrinth|https://www.spigotmc.org/resources/labyrinth.85733/]]
 === Plugin Info ===
@@ -22,14 +22,14 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 * [[Borders|Borders]]
 * [[Dynmap|Dynmap]]
 === Features ===
-| [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Borders|Borders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
-| [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]] | Every addon currently available for use at all times. (e.g., The dynmap addon will register automatically once Dynmap is detected in your plugins.) |
-| Multi-language Support | You can configure and format the plugins messages to your any language of choice!  |
+| [[Land Claiming|Land Claiming]] | An embedded, togglable clan land claiming system with toggleable addons such as [[Borders|Borders]] and [[Map|Map]] that display visual representations of land based on player location.|
+| [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]] | Every addon is currently available for use at all times (e.g., the Dynmap addon will register automatically once Dynmap is detected in your plugins)! |
+| Multi-language Support | You can configure and format the plugin's messages to your language! |
 | [[Configurable GUI|GUI]] | The server roster list GUI is completely customizable. |
-| [[Api Structure|API]] | For develoipers the structure is very similar to the ClansFree but more complete. |
-| Blacklisting | Block specific racial clan names and take action based apon the word, or block color codes from being used suck as **&k** |
+| [[API Structure|API]] | For developers--the structure is very similar to the ClansFree but is more complete. |
+| Blacklisting | Block specific/racial clan names and take action based upon the word and block color codes from being used suck as **&k** |
 | [[PvP Modes|PvP Modes]] | Configurable PvP modes. |
-| Colors | ClansPro has both hex and regular & color codes! |
+| Colors | ClansPro has both hex and regular `&` color codes! |
 | [[Bounties|Bounty]] | Place bounties on specific players and let your clan members claim the prize! |
 | [[Placeholders|Variables]] | Placeholders are great c: |
 | _____________________
