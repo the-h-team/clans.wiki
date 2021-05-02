@@ -12,6 +12,14 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 === Supported Plugins ===
 * [[WorldGuard|https://dev.bukkit.org/projects/worldguard]]
 * [[PreciousStones|https://github.com/elBukkit/PreciousStones]]
+=== Included Addons === 
+* Banks
+* Bounty
+* Stashes
+* Vaults
+* Map
+* Borders
+* Dynmap
 === Features ===
 | [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Boarders|Boarders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
