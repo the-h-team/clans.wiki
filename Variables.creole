@@ -1,3 +1,6 @@
+=== List of Veriables ===
+Can also be found on PlaceholderAPI
+
 
     {{{%clanspro_clan_name%}}}
 
