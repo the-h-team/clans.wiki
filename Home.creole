@@ -23,11 +23,11 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 === Features ===
 | [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Boarders|Boarders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
 | Included Addons | Every addon currently available for use at all times. (e.g., The dynmap addon will register automatically once Dynmap is detected in your plugins.) |
-| Translative capability | You can configure the plugins messages  |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
-| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| Translative capability | You can configure and format the plugins messages to your any language of choice!  |
+| [[Configurable GUI|GUI]] | The server roster list GUI is completely customizable. |
+| [[Api Structure|API]] | For develoipers the structure is very similar to the ClansFree but more complete. |
+| Blacklisting | Block specific racial clan names and take action based apon the word, or block colorcodes from being used suck as &k. |
+| [[PvP Modes|PvP Modes]] | Configurable PvP modes. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
 | [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
