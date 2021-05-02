@@ -1,2 +1,2 @@
 === How borders work ===
-{{40ecb6f50917a508383d563956263b75.gif|Boarders and Maps}}
+{{40ecb6f50917a508383d563956263b75.gif}}
