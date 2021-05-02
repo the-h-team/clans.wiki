@@ -45,5 +45,5 @@ This permission allows clan to set the clan modes. (Dependent on the configured 
 This permission allows clan clan to forfeit.
 
 === clanspro.description===
-**Syntax:** {{{/clan <newDesc>}}}\\ 
+**Syntax:** {{{/clan description <newDesc>}}}\\ 
 This permission allows clan members to set the description for the clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
