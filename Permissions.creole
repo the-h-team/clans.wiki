@@ -33,5 +33,17 @@ This permission allows clan members to kick members from clan. (Dependent on the
 This permission puts a clan into war with another clan as long as they're mode inst in peace. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
 === clanspro.peace ===
-**Syntax:** {{{/clan peace <clanName>}}}\\
-This permission allows clan members to set the clan mode. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+**Syntax:** {{{/clan peace}}}\\
+This permission allows clan to set the clan mode to peace. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+
+=== clanspro.mode===
+**Syntax:** {{{/clan <peace, war>}}}\\
+This permission allows clan to set the clan modes. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+
+=== clanspro.forfeit ===
+**Syntax:** {{{/clan forfeit}}}\\
+This permission allows clan clan to forfeit.
+
+=== clanspro.description===
+**Syntax:** {{{/clan <newDesc>}}}\\ 
+This permission allows clan members to set the description for the clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
