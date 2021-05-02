@@ -1,0 +1,33 @@
+== Permissions List ==
+=== skillapi.basic ===
+This is the base permission for any player using the API. This grants access to professing into classes, unlocking skills, and using them. Without this, a player cannot use the features of the API. This is given to everyone by default.
+
+=== skillapi.level ===
+This permission is for the admin level command that gives levels or experience to yourself or another player. This is only given to ops by default.
+
+=== skillapi.exp ===
+This permission is for allowing players to gain experience. This is given to everyone by default.
+
+=== skillapi.mana ===
+This permission allows players to give mana to other players or themselves
+
+=== skillapi.force ===
+This allows players to use the force commands if you set them to be able to be used by players (they are by default console only)
+
+=== clanspro.create ===
+This permission allows players to create clans
+
+=== clanspro.password ===
+This permission is for enabling the ability for clan owners to make their clans join-able with a password
+
+=== clanspro.leave ===
+This permission allows players to leave the current clan they are in.
+
+=== clanspro.join ===
+This permission allows players to join.
+
+=== clanspro.invite ===
+This permission allows clans members to invite other players. (Dependent on the configured clearance section of the [[Configs|Configs]])
+
+=== clanspro.block ===
+This permission allows players to block a person from spamming them with clan invites. The block feature resets each server restart and does not remember who got blocked.
