@@ -17,6 +17,7 @@ This permission allows players to leave the current clan they are in.
 This permission allows players to join.
 
 === clanspro.invite ===
+**Syntax:** {{{/clan invite <playerName>}}}\\
 This permission allows clans members to invite other players. (Dependent on the configured clearance section of the [[Configs|Configs]])
 
 === clanspro.block ===
