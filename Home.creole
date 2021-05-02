@@ -1,0 +1,15 @@
+=== Welcome to the ClansPro wiki! ===
+----
+=== Overview ===
+ClansPro is a premium alternative to factions with unique features & chunk based claiming.
+=== Dependencies ===
+* [[Labryinth|https://www.spigotmc.org/resources/labyrinth.85733/]]
+=== Plugin Info ===
+* [[Commands|Commands]]
+* [[Permissions|Permissions]]
+* [[Default Configs|Default Configs]]
+=== Features ===
+| [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Boarders|Boarders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| [[Stuff|Stuff]] | Stuff, Stuff, and Stuff goes here. |
+| _____________________
