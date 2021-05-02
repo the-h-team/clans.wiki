@@ -9,6 +9,7 @@ This permission allows players to create clans.
 This permission is for enabling the ability for clan owners to make their clans join-able with a password
 
 === clanspro.leave ===
+**Syntax:** {{{/clan leave}}}\\
 This permission allows players to leave the current clan they are in.
 
 === clanspro.join ===
