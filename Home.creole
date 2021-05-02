@@ -18,7 +18,7 @@ ClansPro is a premium alternative to factions with unique features & chunk based
 * [[Stashes|Stashes]]
 * [[Vaults|Vaults]]
 * [[Map|Map]]
-* [[Borders|Boarders]]
+* [[Borders|Borders]]
 * [[Dynmap|Dynmap]]
 === Features ===
 | [[Land Claiming|Land Claiming]] | An embedded togglable clan land claiming system with toggleable addons such as [[Borders|Borders]] or [[Map|Map]] that displays visual representations of land corresponding to player location.|
