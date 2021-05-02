@@ -1,7 +1,7 @@
 === Welcome to the ClansPro wiki! ===
 ----
 === Overview ===
-ClansPro is a premium alternative to Factions with unique features & chunk based claiming.
+ClansPro is a premium alternative to Factions with unique clan features & chunk based claiming.
 === Dependencies ===
 * [[Labyrinth|https://www.spigotmc.org/resources/labyrinth.85733/]]
 === Plugin Info ===
