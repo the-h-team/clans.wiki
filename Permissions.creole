@@ -1,11 +1,11 @@
 == Permissions List ==
 
 === clanspro.create ===
-Syntax:{{{create <clanName> | <password>}}}
+Syntax:{{{create <clanName> | <password>}}}\\
 This permission allows players to create clans.
 
 === clanspro.password ===
-Syntax:{{{password <newPass>}}}
+Syntax:{{{password <newPass>}}}\\
 This permission is for enabling the ability for clan owners to make their clans join-able with a password
 
 === clanspro.leave ===
