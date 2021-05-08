@@ -199,7 +199,7 @@ Clans:
   ##           section.           ##
   ##                              ##
   ##################################
-
+  ## Clearance levels: [Member: 0, Moderator: 1, Admin: 2, Owner:3]
   ##----------------------------( Clearance start )----------------------------##
   # Change the minimum clearance required to change the clans name.
   rename-clearance: 3
