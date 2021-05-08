@@ -1,1 +1,3 @@
 === Bounty === 
+When enabled in the config Bounty's can be a fun way to balance economy and gain clan power by setting a bounty on another player and let your clan mates reap the rewards by killing the player with the bounty.
+
