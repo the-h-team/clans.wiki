@@ -1,6 +1,4 @@
 ```yaml
-
-
 #
 # --------------------------------------------------------------------------------------- #
 #   ██████╗██╗      █████╗ ███╗   ██╗███████╗    ██████╗ ██████╗  ██████╗
@@ -10,7 +8,6 @@
 #  ╚██████╗███████╗██║  ██║██║ ╚████║███████║    ██║     ██║  ██║╚██████╔╝
 #   ╚═════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝    ╚═╝     ╚═╝  ╚═╝ ╚═════╝
 # --------------------------------------------------------------------------------------- #
-## Clearance levels: [Member: 0, Moderator: 1, Admin: 2, Owner:3]
 #
 Clans:
   #################################
@@ -19,6 +16,14 @@ Clans:
   ##                             ##
   #################################
   check-version: true
+
+  #################################
+  ##                             ##
+  ## Specify the amount of ticks ##
+  ##     for the data cleaner.   ##
+  ##                             ##
+  #################################
+  data-cleaner: 600
 
   ##############################################
   ##                                          ##
@@ -148,13 +153,13 @@ Clans:
         after-uses: 4
     # Change the information displayed to the player
     in-land:
-      title: '&3&oOwned land &6{OWNER}'
-      sub-title: 'This land is owned by &b{OWNER}'
-      message: '&7You are now entering {OWNER}''s land'
+      title: '&3&oOwned land &6{0}'
+      sub-title: 'This land is owned by &b{0}'
+      message: '&7You are now entering {0}''s land'
     wilderness:
-      title: 'Leaving &6{OWNER}'
-      sub-title: 'Leaving {OWNER}''s land'
-      message: '&7Now leaving {OWNER}''s land'
+      title: 'Leaving &6{0}'
+      sub-title: 'Leaving {0}''s land'
+      message: '&7Now leaving {0}''s land'
 
   #################################
   ##                             ##
@@ -199,8 +204,10 @@ Clans:
   ##           section.           ##
   ##                              ##
   ##################################
-  ## Clearance levels: [Member: 0, Moderator: 1, Admin: 2, Owner:3]
+
   ##----------------------------( Clearance start )----------------------------##
+  ## Clearance levels: [Member: 0, Moderator: 1, Admin: 2, Owner:3]
+
   # Change the minimum clearance required to change the clans name.
   rename-clearance: 3
 
@@ -229,16 +236,36 @@ Clans:
   mode-clearanmce: 2
   ##----------------------------( Clearance end )----------------------------##
 
-  #############################
-  ##                         ##
-  ## Clan war (TDM) settings ##
-  ##                         ##
-  #############################
+  ###################################
+  ##                               ##
+  ## Clan war (TDM) & pvp settings ##
+  ##                               ##
+  ###################################
   war:
+    # If someone is getting spawn camped penalize the attacker?
+    killstreak:
+      # The amount of kills to check for.
+      amount: 7
+      # The amount of time to check for.
+      time-span: 5
+      # The time threshold to calculate in
+      # Valid thresholds: [ SECONDS, MINUTES, HOURS, DAYS ]
+      threshold: SECONDS
+      # The amount of power to take
+      deduction: 2.15
+      # If the attacker is in a clan, allow clans to deduct power based off the given information?
+      penalize: true
+    # Blocked commands while in a war
+    blocked-commands:
+      - 'clan base'
+      - 'spawn'
+      - 'home'
     # Change the minimum rank clearance needed to request war from another clan.
     clearance: 2
     # Change the minimum length of time a clan war can last.
     battle-length-seconds: 60
+    # Change the maximum length of time a clan war can last.
+    battle-length-max: 120
     # The amount of members required to be online to participate in a war.
     online-needed: 1
     # The amount of time to wait before starting the match.
@@ -257,13 +284,13 @@ Clans:
 #
 #-------------------------------------------------------------------
 Formatting:
-  # Let the plugin include chat formatting?
+  # Let the plugin include native chat formatting?
   allow: true
   # Allow clans to put prefixes before player names above heads.
   nametag-prefix:
     use: true
     show-health: true
-    text: '&7[{COLOR}%s&7] '
+    text: '&7[{0}{1}&7] '
   # Change number formatting lang. [en = English, fr = French, de = german, nl = Dutch]
   # Warning: REQUIRES a full server restart.
   locale: en
@@ -271,6 +298,8 @@ Formatting:
   tag-size: 15
   # Allow for tasks to print debug messages in console?
   console-debug: true
+  # Allow console to spy on messages from clan/ally chat channels
+  chat-spy-console: true
   # Change the prefix displayed for the plugin.
   Prefix: '&7[&6&lClans&7]'
   # Rank presentation style: [FULL, WORDLESS]
@@ -280,7 +309,7 @@ Formatting:
   Aliase:
     - guild
   # Change the format for the /clan message command
-  Clan-broadcast-prefix: '&7{PLAYER} say''s :'
+  Clan-broadcast-prefix: '&7{0} say''s :'
   Styles:
     Full:
       # Note: Changing these styles will have an effect regardless of rank style.
@@ -296,19 +325,18 @@ Formatting:
       Owner: '&4•❂•'
 
   # Change the formatting for different chat channels
-  # {RANK} = clan rank, {CLAN} = clan name, {PLAYER} = player name
   Chat:
-    global: '&8(&b{RANK}&8)&r &8[&3{CLAN}&8]&r'
+    global: '&8(&b{0}&8)&r &8[&3{1}&8]&r'
     clan:
-      prefix: '&8(&3CLAN&8) &b{PLAYER} '
+      prefix: '&8(&3&lCC&8) &b{0} '
       divider: '&8: &r'
-      highlight: '&8({CLAN}&8)'
-      hover: 'My clan rank is: &a{RANK}'
+      highlight: '&8({0}{1}&8)'
+      hover: 'My clan rank is: &a{0}'
     ally:
-      prefix: '&8(&2ALLY&8) &b{PLAYER} '
+      prefix: '&8(&2&lAC&8) &b{0} '
       divider: '&8: &r'
-      highlight: '&8({CLAN}&8)'
-      hover: 'My clan rank is: &d{RANK}'
+      highlight: '&8({0}{1}&8)'
+      hover: 'My clan rank is: &d{0}'
 #----------------------------------------------------------------
 #   █████╗ ██████╗ ██████╗  ██████╗ ███╗   ██╗███████╗
 #  ██╔══██╗██╔══██╗██╔══██╗██╔═══██╗████╗  ██║██╔════╝
@@ -385,7 +413,7 @@ Addon:
   # =================================================================================================
   #  ███╗   ███╗██╗███████╗ ██████╗================================================================
   #  ████╗ ████║██║██╔════╝██╔════╝=============================[ Ask Hemp for a copy ]====================
-  #  ██╔████╔██║██║███████╗██║==================================[ $3 USD ]=========================
+  #  ██╔████╔██║██║███████╗██║==================================[ $2 USD ]=========================
   #  ██║╚██╔╝██║██║╚════██║██║=======================================================================
   #  ██║ ╚═╝ ██║██║███████║╚██████╗================================================================
   #  ╚═╝     ╚═╝╚═╝╚══════╝ ╚═════╝=================================================================
@@ -439,14 +467,6 @@ Addon:
     ######################################################################
     pvp-timer: 90
     enabled: false
-  LandShare:
-    #######################################################
-    ##                                                   ##
-    ## Let clan's share specific chunks with other clans ##
-    ##     Also keep track of all claim interactions.    ##
-    ##                                                   ##
-    #######################################################
-    enabled: false
   AntiAFK:
     ################################################
     ##                                            ##
@@ -461,7 +481,5 @@ Addon:
 ## -- DO NOT EDIT BELOW --
 # Authors: Hempfest, ms5984
 ##------------------------
-Version: 1.1.8
-
-
+Version: 1.2.6
 ```
