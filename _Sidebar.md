@@ -8,7 +8,7 @@ _**Table of contents:**_
         - []()
 - [**Developers**](https://github.com/Hempfest/ClansAPI/wiki/Development)
     - [Addon Creation](https://github.com/the-h-team/ClansPro/wiki/Initializing-a-Clans-Addon)
-    - [Clan Building](https://github.com/Hempfest/ClansAPI/wiki/Clan-Blueprints)
+    - [Clan Building](https://github.com/the-h-team/ClansPro/wiki/Clan-Blueprints)
     - [Cooldowns](https://github.com/Hempfest/ClansAPI/wiki/Clan-Cooldowns)
     - [Event List](https://github.com/Hempfest/ClansAPI/wiki/Event-List)
 ---
