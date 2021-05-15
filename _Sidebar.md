@@ -13,7 +13,7 @@ _**Table of contents:**_
     - [Event List](https://github.com/the-h-team/ClansPro/wiki/Event-List)
 ---
 - [**External addons**]()
-    - [WorldGuard](https://github.com/Hempfest/ClansFlag/releases/tag/latest)
+    - [WorldGuard](https://github.com/Hempfest/ClansFlag/releases/latest)
     - [PreciousStones:elBukkit](https://github.com/Hempfest/ClansPrecious/releases/tag/1.0.2)
 ---
 ![](https://i.imgur.com/9Tu9JAN.png)
