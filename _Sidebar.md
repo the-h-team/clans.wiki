@@ -6,7 +6,7 @@ _**Table of contents:**_
     - [**Setup**]()
         - []()
         - []()
-- [**Developers**](https://github.com/Hempfest/ClansAPI/wiki/Development)
+- [**Developers**](https://github.com/the-h-team/ClansPro/wiki/Development)
     - [Addon Creation](https://github.com/the-h-team/ClansPro/wiki/Initializing-a-Clans-Addon)
     - [Clan Building](https://github.com/the-h-team/ClansPro/wiki/Clan-Blueprints)
     - [Cooldowns](https://github.com/the-h-team/ClansPro/wiki/Cooldowns)
