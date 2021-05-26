@@ -1,7 +1,7 @@
 ### Navigation
 _**Table of contents:**_
 - [**Plugin users**]()
-    - [**Introduction**]()
+    - [**Introduction**](https://github.com/the-h-team/ClansPro/wiki)
         - []()
     - [**Setup**]()
         - []()
