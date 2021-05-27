@@ -32,7 +32,7 @@
 	}
 ```
 
-Basic clan associate access.
+**Basic clan associate access.**
 
 ```JAVA
 public class Test {
