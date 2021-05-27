@@ -32,7 +32,7 @@
 	}
 ```
 
-**Basic clan associate access.**
+**Basic API access.**
 
 ```JAVA
 public class Test {
@@ -41,41 +41,24 @@ public class Test {
 
 	public void test(Player p) {
 
+		// Access the user defined associate object. (Same instance)
 		ClanAssociate associate = api.getAssociate(p).orElse(null);
+		ClanAssociate associate = api.getAssociate(p.getUniqueId()).orElse(null);
+		ClanAssociate associate = api.getAssociate(p.getName()).orElse(null);
 
-		if (associate != null && associate.isValid()) {
+		// Access a clan multiple ways. (Same instance)
+		Clan clan = associate.getClan();
+		Clan clan = api.getClan(associate.getClanID().toString());
+		Clan clan = api.getClan(p.getUniqueId());
+		Clan clan = api.getClan(p).orElse(null);
 
-			Clan clan = associate.getClan();
+		// Access a required manager for specific actions.
+		ClanManager manager = api.getClanManager();
 
-			if (clan instanceof DefaultClan) {
+		ClaimManager manager = api.getClaimManager();
 
-				associate.changeNickname("&eBeavis");
+		ShieldManager manager = api.getShieldManager();
 
-				associate.changeBio("This is a description for this user.");
-
-				// Set them to Admin rank.
-
-				associate.setPriority(RankPriority.HIGH);
-
-				DefaultClan defaultClan = (DefaultClan) clan;
-
-				defaultClan.broadcast("&7We are from the default implementation.");
-
-			} else {
-
-				// Choose to type cast for your own clan types.
-
-				clan.broadcast("&3We are a custom implementation.");
-
-			}
-
-			if (clan.getPower() < 0.0) {
-				clan.broadcast("&4Well this isn't good...");
-				api.getClanManager().delete(clan);
-			}
-
-
-		}
 	}
 
 }
