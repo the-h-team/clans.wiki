@@ -1,4 +1,4 @@
-```Clans pro offers the ability for its addons to be enabled / disabled on the fly! This means all addon-tied listeners/handlers can be toggled at your own will.```
+```Clans pro offers the ability for its addons to be enabled / disabled on the fly! This means all addon-tied listeners/handlers can be toggled at your own will. Addons DO NOT require a JavaPlugin main class to be loaded.```
 
 ```
 The construction of an addon is really simple and all registration is handled automatically when found within the "ClansPro/Addons" folder.
