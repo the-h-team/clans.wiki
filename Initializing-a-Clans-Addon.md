@@ -23,7 +23,7 @@ Now, you're probably wondering. Okay, but how about the construction of these so
 ```JAVA
 public class ExampleCycle extends EventCycle {
 
-	private final Collection<Listener> additions = new HashSet<>();
+	private final List<Listener> additions = new LinkedList<>();
 
         // Whether or not to persist in enabling the addon on enable.
 	@Override
@@ -37,13 +37,23 @@ public class ExampleCycle extends EventCycle {
 	}
 
 	@Override
-	public String getAddonName() {
+	public String getVersion() {
+		return "1.0";
+	}
+
+	@Override
+	public String getName() {
 		return "My Addon Name";
 	}
 
 	@Override
-	public String getAddonDescription() {
+	public String getDescription() {
 		return "My addon description.";
+	}
+
+	@Override
+	public String[] getAuthors() {
+		return new String[]{"Potato"};
 	}
 
 	@Override
@@ -51,11 +61,19 @@ public class ExampleCycle extends EventCycle {
 		return additions;
 	}
 
-        // Apply any of your implementations of Listener here to be automatically registered.
+        // Apply any information to be ran when the addon gets picked up here.
 	@Override
-	public void setAdditions() {
+	public void onLoad() {
 		additions.add(new ExampleListener());
 	}
+
+        // Apply any information to be ran when the addon gets disabled here.
+	@Override
+	public void onDisable() {
+		additions.add(new ExampleListener());
+	}
+
+
 }
 ```
 
