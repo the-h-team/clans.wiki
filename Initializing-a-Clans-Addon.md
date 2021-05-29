@@ -39,6 +39,12 @@ public class ExampleCycle extends EventCycle {
 		register(new ExampleListener());
 	}
 
+        // Apply any information to be ran when the addon gets enabled here.
+	@Override
+	public void onEnable() {
+	
+	}
+
         // Apply any information to be ran when the addon gets disabled here.
 	@Override
 	public void onDisable() {
