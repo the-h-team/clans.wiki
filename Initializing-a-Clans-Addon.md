@@ -7,17 +7,10 @@ The construction of an addon is really simple and all registration is handled au
 ```JAVA
 public class ExampleCycle extends EventCycle {
 
-	private final List<Listener> additions = new LinkedList<>();
-
         // Whether or not to persist in enabling the addon on enable.
 	@Override
 	public boolean persist() {
 		return true;
-	}
-
-	@Override
-	public EventCycle getInstance() {
-		return this;
 	}
 
 	@Override
@@ -40,21 +33,16 @@ public class ExampleCycle extends EventCycle {
 		return new String[]{"Potato"};
 	}
 
-	@Override
-	public Collection<Listener> getAdditions() {
-		return additions;
-	}
-
         // Apply any information to be ran when the addon gets picked up here.
 	@Override
 	public void onLoad() {
-		additions.add(new ExampleListener());
+		register(new ExampleListener());
 	}
 
         // Apply any information to be ran when the addon gets disabled here.
 	@Override
 	public void onDisable() {
-		additions.add(new ExampleListener());
+	
 	}
 
 
