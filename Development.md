@@ -28,7 +28,7 @@
 ```
 ```GRADLE
 	dependencies {
-	        implementation 'com.github.the-h-team:ClansPro:2.0'
+	        implementation 'com.github.the-h-team:ClansPro:1.2.8_R3'
 	}
 ```
 
