@@ -47,3 +47,97 @@ This permission allows clan clan to forfeit.
 === clanspro.description===
 **Syntax:** {{{/clan description <newDesc>}}}\\ 
 This permission allows clan members to set the description for the clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+
+=== clanspro.message ===
+**Syntax:** {{{/clan message <newMessage>}}}\\
+
+=== clanspro.players ===
+**Syntax:** {{{/clan players <#page>}}}\\
+
+=== clanspro.bio ===
+**Syntax:** {{{/clan bio}}}\\
+
+=== clanspro.chat ===
+**Syntax:** {{{/clan chat}}}\\
+
+=== clanspro.color ===
+**Syntax:** {{{/clan color <newColor>}}}\\
+
+=== clanspro.info ===
+**Syntax:** {{{/clan info}}}\\
+
+=== clanspro.info.other ===
+**Syntax:** {{{/clan info <clanName>}}}\\
+
+=== clanspro.info.other ===
+**Syntax:** {{{/clan info <playerName>}}}\\
+
+=== clanspro.promote ===
+**Syntax:** {{{/clan promote <playerName>}}}\\
+
+=== clanspro.demote ===
+**Syntax:** {{{/clan demote}}}\\
+
+=== clanspro.tag ===
+**Syntax:** {{{/clan tag <newTag>}}}\\
+
+=== clanspro.friendlyfire ===
+**Syntax:** {{{/clan friendlyfire}}}\\
+
+=== clanspro.nickname ===
+**Syntax:** {{{/clan nickname <newNick>}}}\\
+
+=== clanspro.list ===
+**Syntax:** {{{/clan list}}}\\
+
+=== clanspro.base ===
+**Syntax:** {{{/clan base}}}\\
+
+=== clanspro.setbase ===
+**Syntax:** {{{/clan setbase}}}\\
+
+=== clanspro.top ===
+**Syntax:** {{{/clan top}}}\\
+
+=== clanspro.claim ===
+**Syntax:** {{{/clan claim}}}\\
+
+=== clanspro.unclaim ===
+**Syntax:** {{{/clan unclaim}}}\\
+
+=== clanspro.unclaim.all ===
+**Syntax:** {{{/clan unclaim all}}}\\
+
+=== clanspro.passowner ===
+**Syntax:** {{{/clan passowner <playerName>}}}\\
+
+=== clanspro.banks.use ===
+**Syntax:** {{{/clan bank}}}\\
+
+=== clanspro.banks ===
+**Syntax:** {{{/clan bank balance}}}\\
+
+=== clanspro.banks.deposit ===
+**Syntax:** {{{/clan bank <deposit>}}}\\
+
+=== clanspro.banks.withdraw ===
+**Syntax:** {{{/clan bank <withdraw>}}}\\
+
+=== clanspro.ally ===
+**Syntax:** {{{/clan ally <clanName>}}}\\
+
+=== clanspro.ally.remove
+**Syntax:** {{{/clan ally <remove> <clanName>}}}\\
+
+=== clanspro.enemy ===
+**Syntax:** {{{/clan enemy}}}\\
+
+=== clanspro.enemy.remove ===
+**Syntax:** {{{/clan enemy <remove> <clanName>}}}\\
+
+**Syntax:** {{{/clan map}}}\\n: 'none'
+**Syntax:** {{{/clan vault}}}\\n: 'none'
+**Syntax:** {{{/clan territory | -f <flag>}}}\\n: 'none'
+**Syntax:** {{{/clan flags}}}\\n: 'none'
+**Syntax:** {{{/clan stash}}}\\n: 'none'
+**Syntax:** {{{/clan bounty <playerName> <amount>}}}\\n: 'none'​
