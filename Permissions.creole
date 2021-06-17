@@ -135,6 +135,8 @@ This permission allows clan members to set the description for the clan. (Depend
 === clanspro.enemy.remove ===
 **Syntax:** {{{/clan enemy <remove> <clanName>}}}\\
 
+== These commands don't have perms ==
+
 {{{/clan map}}}\\
 
 {{{/clan vault}}}\\
