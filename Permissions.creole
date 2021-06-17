@@ -135,9 +135,14 @@ This permission allows clan members to set the description for the clan. (Depend
 === clanspro.enemy.remove ===
 **Syntax:** {{{/clan enemy <remove> <clanName>}}}\\
 
-**Syntax:** {{{/clan map}}}\\n: 'none'
-**Syntax:** {{{/clan vault}}}\\n: 'none'
-**Syntax:** {{{/clan territory | -f <flag>}}}\\n: 'none'
-**Syntax:** {{{/clan flags}}}\\n: 'none'
-**Syntax:** {{{/clan stash}}}\\n: 'none'
-**Syntax:** {{{/clan bounty <playerName> <amount>}}}\\n: 'none'​
+{{{/clan map}}}\\
+
+{{{/clan vault}}}\\
+
+{{{/clan territory | -f <flag>}}}\\
+
+{{{/clan flags}}}\\
+
+{{{/clan stash}}}\\
+
+{{{/clan bounty <playerName> <amount>}}}\\
