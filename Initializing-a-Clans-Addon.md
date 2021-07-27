@@ -75,7 +75,7 @@ public class ExampleCycle extends EventCycle {
 		}
 
 		@EventHandler
-		public void onCustomChat(PlayerJoinEvent e) {
+		public void onJoin(PlayerJoinEvent e) {
 
 		}
 
