@@ -58,18 +58,28 @@ public class ExampleCycle extends EventCycle {
 ```JAVA
 // An example listener, go wild. Customize any event you please :)
 
-public class ExampleListener implements Listener {
+	public class ExampleListener implements Listener {
 
-	@EventHandler
-	public void onCustomChat(ChatChannelOtherEvent e) {
-		if (e.getChannel().equalsIgnoreCase("MYCUSTOM")) {
-			e.setDivider(" - ");
-			e.setPrefix("This is ");
-			e.setHighlight("Magic");
+		{
+
+			ClanVentBus.subscribeAsync(ChatChannelOtherEvent.class, Vent.Priority.MEDIUM, Plugin, (e, subscription) -> {
+
+				if (e.getChannel().equalsIgnoreCase("my_channel")) {
+					e.setDivider(" - ");
+					e.setHighlight("Magic");
+					e.setPrefix("Muffin");
+				}
+
+			});
+
 		}
-	}
 
-}
+		@EventHandler
+		public void onCustomChat(PlayerJoinEvent e) {
+
+		}
+
+	}
 ```
 
 ```
