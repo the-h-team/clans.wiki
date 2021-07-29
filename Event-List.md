@@ -1,3 +1,5 @@
+This is no longer valid, all clan based events are now custom vents using labyrinth. Listeners no longer supported.
+
 ```JAVA
 public class ExampleEventList {
 
