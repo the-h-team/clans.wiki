@@ -1,8 +1,8 @@
 ```Clans pro offers the ability for its addons to be enabled / disabled on the fly! This means all addon-tied listeners/handlers can be toggled at your own will. Addons DO NOT require a JavaPlugin main class to be loaded.```
 
-```
+`
 The construction of an addon is really simple and all registration is handled automatically when found within the "ClansPro/Addons" folder.
-```
+`
 
 ```JAVA
 public class ExampleAddon extends ClanAddon {
@@ -84,6 +84,6 @@ loadbefore:
 
 Following this means that there is now a native `getResource` method in the addon abstraction allowing you to pull resources via input stream straight from your addons resource folder like a normal plugin!
 
-```
+`
 Now after all this if you have done everything right. In game when checking /ca settings -> Addon Management. You'll see your addon within the list 👍 
-```
+`
