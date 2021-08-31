@@ -18,9 +18,9 @@ public class ExampleAddon extends ClanAddon {
 		return "1.0";
 	}
 
-	@Override
+	@Override// Spacing in addon names is prohibited.
 	public String getName() {
-		return "My Addon Name";
+		return "MyAddonName";
 	}
 
 	@Override
