@@ -8,7 +8,7 @@ ClansPro is a premium alternative to Factions with unique clan features & chunk 
 * [[Commands|Permissions]]
 * [[Permissions|Permissions]]
 * [[Configs|Configs]]
-* [[Variables|Variables]]
+* [[Placeholders|Variables]]
 === Features ===
 | [[Land Claiming|Land Claiming]] | An embedded, togglable clan land claiming system with toggleable addons such as [[Borders|Borders]] and [[Map|Map]] that display visual representations of land based on player location.|
 | [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]] | Every addon is currently available for use at all times (e.g., the Dynmap addon will register automatically once Dynmap is detected in your plugins)! |
