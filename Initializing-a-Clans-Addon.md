@@ -84,7 +84,7 @@ public class ExampleAddon extends ClanAddon {
 
 ## **NEWLY Added**
 As of 1.3.0 addons can now have dependencies **AND** loadbefore lists.
-Does your addon utilize something from another? No problem! Let registration services no with the following:
+Does your addon utilize something from another? No problem! Let registration services know with the following:
 `Create a dedicated yml file in your addon project's resource folder, this yml has to be called whatever you put in the ClanAddon#getName space and looks like this`
 ```YAML
 dependencies:
