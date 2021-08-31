@@ -58,29 +58,18 @@ public class ExampleAddon extends ClanAddon {
 ```JAVA
 // An example listener, go wild. Customize any event you please :)
 
-	public class ExampleListener implements Listener {
+	public class ExampleListener {
 
-		{
-
-			ClanVentBus.subscribeAsync(ChatChannelOtherEvent.class, Vent.Priority.MEDIUM, Plugin, (e, subscription) -> {
-
-				if (e.getChannel().equalsIgnoreCase("my_channel")) {
-					e.setDivider(" - ");
-					e.setHighlight("Magic");
-					e.setPrefix("Muffin");
-				}
-
-			});
-
-		}
-
-		@EventHandler
-		public void onJoin(PlayerJoinEvent e) {
-
+		@Subscribe
+		public void onChat(ClanChatEvent e) {
+			if (e.getChannel().equalsIgnoreCase("my_channel")) {
+				e.setMessage("I am a carrot person.");
+			}
 		}
 
 	}
 ```
+Don't forget to access the ventmap service via `LabyrinthProvider#getService(Service.VENT)` to register any vent listener's
 
 ## **NEWLY Added**
 As of 1.3.0 addons can now have dependencies **AND** loadbefore lists.
