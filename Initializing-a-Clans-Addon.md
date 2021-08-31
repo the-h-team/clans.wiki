@@ -5,7 +5,7 @@ The construction of an addon is really simple and all registration is handled au
 ```
 
 ```JAVA
-public class ExampleCycle extends EventCycle {
+public class ExampleAddon extends ClanAddon {
 
         // Whether or not to persist in enabling the addon on enable.
 	@Override
@@ -81,6 +81,19 @@ public class ExampleCycle extends EventCycle {
 
 	}
 ```
+
+## **NEWLY Added**
+As of 1.3.0 addons can now have dependencies **AND** loadbefore lists.
+Does your addon utilize something from another? No problem! Let registration services no with the following:
+`Create a dedicated yml file in your addon project's resource folder, this yml has to be called whatever you put in the ClanAddon#getName space and looks like this`
+```YAML
+dependencies:
+  - Addon
+loadbefore:
+  - AnotherAddon
+```
+
+Following this means that there is now a native `getResource` method in the addon abstraction allowing you to pull resources via input stream straight from your addons resource folder like a normal plugin!
 
 ```
 Now after all this if you have done everything right. In game when checking /ca settings -> Addon Management. You'll see your addon within the list 👍 
