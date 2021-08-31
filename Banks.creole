@@ -1,4 +1,3 @@
-== Banks ==
 This addon gives your clan a bank account that can be used to boost your clan power! Deposit, withdraw, and see your balance. You can customize the starting balance for new clan banks and set a maximum balance.
 
 ==== [[Commands|Banks-Commands]]
