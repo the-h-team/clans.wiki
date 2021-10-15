@@ -3,6 +3,7 @@ You can set a custom time interval for the shields on and off period in the conf
 It uses minecraft world time. Since there are 24000 ticks in a Minecraft day you have that much to work with from 0 till then. The default settings will start the raidshield at dawn and the raidshield will go down at dusk. Once the raidshield goes down this enables players in other clans with more clan power than yours to then overpower the land unclaiming and taking it as their own if they choose. Either way it enables raiding. 
 
 ## Claiming Land
+You can configure claim dependency allotting clans more or less on their claim cap. A clans claims is decided based on multiple factors, how many members the clan has, how much power, the balance. All these things are considered for the final claim allotment.
 
 ## Every server has a limit
 You can allot a specific amount of clan claims to each user or groups using permission nodes.
