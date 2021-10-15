@@ -1,5 +1,4 @@
 ### Navigation
-_**Table of contents:**_
 - [**Plugin users**]()
     - [**Introduction**](https://github.com/the-h-team/ClansPro/wiki)
         - [Land Claiming](https://github.com/the-h-team/ClansPro/wiki/Land-Claiming)
