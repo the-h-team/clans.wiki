@@ -30,6 +30,7 @@ ClansPro is a premium alternative to Factions with unique clan features & chunk 
 * [[Bounty|Bounty]]
 * [[Stashes|Stashes]]
 * [[Vaults|Vaults]]
+* [[Kingdoms|Kingdoms]]
 * [[Map|Map]]
 * [[Borders|Borders]]
 * [[Dynmap|Dynmap]]
