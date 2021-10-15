@@ -1,1 +1,9 @@
-Info about land claiming goes here
+## What does the Raid Shield do?
+You can set a custom time interval for the shields on and off period in the config.
+It uses minecraft world time. Since there are 24000 ticks in a Minecraft day you have that much to work with from 0 till then. The default settings will start the raidshield at dawn and the raidshield will go down at dusk. Once the raidshield goes down this enables players in other clans with more clan power than yours to then overpower the land unclaiming and taking it as their own if they choose. Either way it enables raiding. 
+
+## Claiming Land
+
+## Every server has a limit
+You can allot a specific amount of clan claims to each user or groups using permission nodes.
+With this even the weakest link of a clan can provide land for the group.
