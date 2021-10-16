@@ -4,13 +4,15 @@
 
 #
 # --------------------------------------------------------------------------------------- #
-#   ██████╗██╗      █████╗ ███╗   ██╗███████╗    ██████╗ ██████╗  ██████╗
-#  ██╔════╝██║     ██╔══██╗████╗  ██║██╔════╝    ██╔══██╗██╔══██╗██╔═══██╗
-#  ██║     ██║     ███████║██╔██╗ ██║███████╗    ██████╔╝██████╔╝██║   ██║
-#  ██║     ██║     ██╔══██║██║╚██╗██║╚════██║    ██╔═══╝ ██╔══██╗██║   ██║
-#  ╚██████╗███████╗██║  ██║██║ ╚████║███████║    ██║     ██║  ██║╚██████╔╝
-#   ╚═════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝    ╚═╝     ╚═╝  ╚═╝ ╚═════╝
-# --------------------------------------------------------------------------------------- #
+#   ▄████████  ▄█          ▄████████ ███▄▄▄▄      ▄████████         ▄███████▄    ▄████████  ▄██████▄
+#  ███    ███ ███         ███    ███ ███▀▀▀██▄   ███    ███        ███    ███   ███    ███ ███    ███
+#  ███    █▀  ███         ███    ███ ███   ███   ███    █▀         ███    ███   ███    ███ ███    ███
+#  ███        ███         ███    ███ ███   ███   ███               ███    ███  ▄███▄▄▄▄██▀ ███    ███
+#  ███        ███       ▀███████████ ███   ███ ▀███████████      ▀█████████▀  ▀▀███▀▀▀▀▀   ███    ███
+#  ███    █▄  ███         ███    ███ ███   ███          ███        ███        ▀███████████ ███    ███
+#  ███    ███ ███▌    ▄   ███    ███ ███   ███    ▄█    ███        ███          ███    ███ ███    ███
+#  ████████▀  █████▄▄██   ███    █▀   ▀█   █▀   ▄████████▀        ▄████▀        ███    ███  ▀██████▀
+# ------------------------------------------------------------------------------███----███#
 #
 Clans:
   #################################
@@ -20,13 +22,11 @@ Clans:
   #################################
   check-version: true
 
-  #################################
-  ##                             ##
-  ## Specify the amount of ticks ##
-  ##     for the data cleaner.   ##
-  ##                             ##
-  #################################
-  data-cleaner: 600
+  ############################################################
+  ## Select a language for the configuration automatically! ##
+  ## Current turned in languages are: en-US, pt-BR          ##
+  ############################################################
+  lang: 'en-US'
 
   ##############################################
   ##                                          ##
@@ -51,6 +51,19 @@ Clans:
     # Charge for pvp mode change? If so how much.
     charge: false
     amount: 420.0
+
+  #################################
+  ##                             ##
+  ##      Relation Settings      ##
+  ##                             ##
+  #################################
+  relations:
+    enemy:
+      # Allow players to modify enemy relations with a fully offline clan?
+      cancel-if-empty: true
+    ally:
+      # Allow players to modify alliance relations with a fully offline clan?
+      cancel-if-empty: true
 
   ######################################
   ##                                  ##
@@ -102,7 +115,7 @@ Clans:
   ## Clan NAME blacklist. ##
   ##                      ##
   ##########################
-  # Any words here found within a clans name will NOT be allowed.
+  # Any words here found within a clans name will NOT be tolerated and an optional action will be enforced upon use.
   name-blacklist:
     faggot:
       action: 'kick {PLAYER} This type of name use is not allowed!'
@@ -125,7 +138,11 @@ Clans:
   #########################
   land-claiming:
     allow: true
-    # Change the minimum clearance level needed to claim/unclaim land.
+    # Charge users to claim land.
+    charge: false
+    # The amount to charge users for +1 land.
+    amount: 420.0
+    # Change the minimum clearance level needed to claim/un-claim land.
     clearance: 2
     # Change the minimum clearance level needed to un-claim all owned land.
     unclaim-all-clearance: 2
@@ -156,6 +173,7 @@ Clans:
         after-uses: 4
     # Change the information displayed to the player
     in-land:
+      # {0} = Claim owner
       title: '&3&oOwned land &6{0}'
       sub-title: 'This land is owned by &b{0}'
       message: '&7You are now entering {0}''s land'
@@ -184,6 +202,7 @@ Clans:
   raid-shield:
     # Allow the raid-shield to run, enabling claim raiding?
     allow: true
+    # This section is crucial. It tells the shield events what world to base the time off of.
     main-world: 'world'
     # Default: 0 for dawn
     up-time: 0
@@ -191,14 +210,14 @@ Clans:
     down-time: 13000
     # Allow land over-powering while the shield is up.
     claiming: false
-    # Clans will only be able to overclaim enemy clans with this option turned on.
+    # Clans will only be able to over-claim enemy clans with this option turned on.
     claiming-only-enemy: true
-    # Allow chat messages to send
+    # Allow chat messages to receive
     send-messages: true
-    # Change the messages for the raid-shield announcements [%s gets the configured prefix.]
+    # Change the messages for the raid-shield announcements, {0} = Configured prefix
     messages:
-      enabled: '%s &8» &aRaid shield enabled.'
-      disabled: '%s &8» &cRaid shield lifted.'
+      enabled: '{0} &8» &aRaid shield enabled.'
+      disabled: '{0} &8» &cRaid shield lifted.'
 
 
   ##################################
@@ -223,6 +242,21 @@ Clans:
   # Change the minimum clearance needed to promote/demote clan members.
   position-clearance: 2
 
+  # Change the minimum clearance needed to effectively use /c logo apply
+  logo-apply-clearance: 2
+
+  # Change the minimum clearance needed to apply printed logos
+  logo-upload-clearance: 2
+
+  # Change the minimum clearance needed to edit/create new drawing templates.
+  logo-edit-clearance: 1
+
+  # Change the minimum clearance needed to select custom colors for the insignia color pallet.
+  logo-color-clearance: 1
+
+  # Change the minimum clearance needed to print out drawings for public use.
+  logo-print-clearance: 1
+
   # Change the minimum clearance needed to update the clan description.
   description-clearance: 3
 
@@ -236,7 +270,7 @@ Clans:
   invite-clearance: 1
 
   # Change the minimum rank clearance needed to change the clans pvp mode.
-  mode-clearanmce: 2
+  mode-clearance: 2
   ##----------------------------( Clearance end )----------------------------##
 
   ###################################
@@ -247,9 +281,9 @@ Clans:
   war:
     # If someone is getting spawn camped penalize the attacker?
     killstreak:
-      # The amount of kills to check for.
+      # The amount of kills to call for.
       amount: 7
-      # The amount of time to check for.
+      # The amount of time to call for.
       time-span: 5
       # The time threshold to calculate in
       # Valid thresholds: [ SECONDS, MINUTES, HOURS, DAYS ]
@@ -263,39 +297,49 @@ Clans:
       - 'clan base'
       - 'spawn'
       - 'home'
-    # Change the minimum rank clearance needed to request war from another clan.
-    clearance: 2
-    # Change the minimum length of time a clan war can last.
-    battle-length-seconds: 60
-    # Change the maximum length of time a clan war can last.
-    battle-length-max: 120
-    # The amount of members required to be online to participate in a war.
-    online-needed: 1
-    # The amount of time to wait before starting the match.
-    wait-time-seconds: 60
+    # Change the max amount of clans allowed within a clan war. Hard-cap = 4
+    max-clans: 2
+    # The amount of members queued required to start a war.
+    que-needed: 4
+    # The amount of seconds to wait when a war is ready to start.
+    start-wait: 61
+    # The max duration a clan war can be in seconds.
+    max-length: 240
+    # The max amount of points a team can get before the winner is concluded.
+    max-points: 24
 
 #-------------------------------------------------------------------
 #
 #-------------------------------------------------------------
-#  ███████╗ ██████╗ ██████╗ ███╗   ███╗ █████╗ ████████╗
-#  ██╔════╝██╔═══██╗██╔══██╗████╗ ████║██╔══██╗╚══██╔══╝
-#  █████╗  ██║   ██║██████╔╝██╔████╔██║███████║   ██║
-#  ██╔══╝  ██║   ██║██╔══██╗██║╚██╔╝██║██╔══██║   ██║
-#  ██║     ╚██████╔╝██║  ██║██║ ╚═╝ ██║██║  ██║   ██║
-#  ╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝
-#-------------------------------------------------------------
+#     ▄████████  ▄██████▄     ▄████████   ▄▄▄▄███▄▄▄▄      ▄████████     ███
+#    ███    ███ ███    ███   ███    ███ ▄██▀▀▀███▀▀▀██▄   ███    ███ ▀█████████▄
+#    ███    █▀  ███    ███   ███    ███ ███   ███   ███   ███    ███    ▀███▀▀██
+#   ▄███▄▄▄     ███    ███  ▄███▄▄▄▄██▀ ███   ███   ███   ███    ███     ███   ▀
+#  ▀▀███▀▀▀     ███    ███ ▀▀███▀▀▀▀▀   ███   ███   ███ ▀███████████     ███
+#    ███        ███    ███ ▀███████████ ███   ███   ███   ███    ███     ███
+#    ███        ███    ███   ███    ███ ███   ███   ███   ███    ███     ███
+#    ███         ▀██████▀    ███    ███  ▀█   ███   █▀    ███    █▀     ▄████▀
+#----------------------------███----███-----------------------
 #
 #-------------------------------------------------------------------
 Formatting:
-  # Let the plugin include native chat formatting?
+  # Let the plugin include native chat formatting? If your chat plugin uses BaseComponents for formatting this will not work by default,
+  # and you'll need to use the placeholders from the wiki within your chat management plugin.
   allow: true
+  # What kind of file type should clans use for clan data?
+  # If you are wanting to convert your in game data first go in game, use '/cla copy' after you do that
+  # bring your server to a complete stop then change this value to JSON. After doing that delete the old yml files
+  # and start your server!
+  #
+  # Valid types = [ YAML, JSON ]
+  file-type: YAML
   # Allow clans to put prefixes before player names above heads.
   nametag-prefix:
     use: true
-    show-health: true
+    # {0} = Clan color, {1} = Clan name
     text: '&7[{0}{1}&7] '
   # Change number formatting lang. [en = English, fr = French, de = german, nl = Dutch]
-  # Warning: REQUIRES a full server restart.
+  # NOTE: REQUIRES a full server restart.
   locale: en
   # Change the max size a clan tag can be.
   tag-size: 15
@@ -303,51 +347,69 @@ Formatting:
   console-debug: true
   # Allow console to spy on messages from clan/ally chat channels
   chat-spy-console: true
-  # Change the prefix displayed for the plugin.
-  Prefix: '&7[&6&lClans&7]'
-  # Rank presentation style: [FULL, WORDLESS]
-  Rank-Style: WORDLESS
-  # Set custom command aliases.
-  # Warning: REQUIRES a full server restart.
-  Aliase:
-    - guild
   # Change the format for the /clan message command
-  Clan-broadcast-prefix: '&7{0} say''s :'
-  Styles:
-    Full:
-      # Note: Changing these styles will have an effect regardless of rank style.
-      # They are displayed in certain areas of the plugin.
-      Member: 'Member'
-      Moderator: 'Moderator'
-      Admin: 'Admin'
-      Owner: 'Owner'
-    Wordless:
-      Member: '•'
-      Moderator: '••'
-      Admin: '•••'
-      Owner: '&4•❂•'
+  chat-message-format: '&7{0} say''s :'
+  # Allow clans to use gradients for clan coloring?
+  gradient-name-coloring: true
+  # Change the prefix displayed for the plugin messaging.
+  prefix:
+    prefix: '&7['
+    text: '&6&lClans'
+    suffix: '&7]&r'
+  # Set custom command aliases.
+  # NOTE: REQUIRES a full server restart.
+  aliase:
+    - guild
 
   # Change the formatting for different chat channels
   Chat:
-    global: '&8(&b{0}&8)&r &8[&3{1}&8]&r'
-    clan:
-      prefix: '&8(&3&lCC&8) &b{0} '
-      divider: '&8: &r'
-      highlight: '&8({0}{1}&8)'
-      hover: 'My clan rank is: &a{0}'
-    ally:
-      prefix: '&8(&2&lAC&8) &b{0} '
-      divider: '&8: &r'
-      highlight: '&8({0}{1}&8)'
-      hover: 'My clan rank is: &d{0}'
+    # Rank presentation style
+    # Example w/ WORDLESS: (•❂•) [Test] <Hempfest> Hello world!
+    rank-style: WORDLESS
+    Styles:
+      Full:
+        # Note: Changing these styles will have an effect regardless of rank style.
+        # They are displayed in certain areas of the plugin.
+        Member: 'Member'
+        Moderator: 'Moderator'
+        Admin: 'Admin'
+        Owner: 'Owner'
+      Wordless:
+        Member: '•'
+        Moderator: '••'
+        Admin: '•••'
+        Owner: '&4•❂•'
+    Channel:
+      # {0} = Clan rank formatting, {1} = Clan name w/ color
+      # Example w/ WORDLESS: (•❂•) [Test] <Hempfest> Hello world!
+      global: '&8(&b{0}&8)&r &8[&3{1}&8]&r'
+
+      clan:
+        # {0} = Player name, {1} = Clan name colored, {2} = Clan color, {3} = Player rank, {4} = Clan name colorless
+        prefix: '&8(&3&lCC&8) &b{0} '
+        divider: '&8: &r'
+        highlight: '&8({2}{1}&8)'
+        hover: 'My clan rank is: &a{3}'
+      ally:
+        # {0} = Player name, {1} = Clan name colored, {2} = Clan color, {3} = Player rank, {4} = Clan name colorless
+        prefix: '&8(&2&lAC&8) &b{0} '
+        divider: '&8: &r'
+        highlight: '&8({2}{1}&8)'
+        hover: 'My clan rank is: &d{3}'
+#-------------------------------------------------------------------
+#
 #----------------------------------------------------------------
-#   █████╗ ██████╗ ██████╗  ██████╗ ███╗   ██╗███████╗
-#  ██╔══██╗██╔══██╗██╔══██╗██╔═══██╗████╗  ██║██╔════╝
-#  ███████║██║  ██║██║  ██║██║   ██║██╔██╗ ██║███████╗
-#  ██╔══██║██║  ██║██║  ██║██║   ██║██║╚██╗██║╚════██║
-#  ██║  ██║██████╔╝██████╔╝╚██████╔╝██║ ╚████║███████║
-#  ╚═╝  ╚═╝╚═════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝
+#     ▄████████ ████████▄  ████████▄   ▄██████▄  ███▄▄▄▄      ▄████████
+#    ███    ███ ███   ▀███ ███   ▀███ ███    ███ ███▀▀▀██▄   ███    ███
+#    ███    ███ ███    ███ ███    ███ ███    ███ ███   ███   ███    █▀
+#    ███    ███ ███    ███ ███    ███ ███    ███ ███   ███   ███
+#  ▀███████████ ███    ███ ███    ███ ███    ███ ███   ███ ▀███████████
+#    ███    ███ ███    ███ ███    ███ ███    ███ ███   ███          ███
+#    ███    ███ ███   ▄███ ███   ▄███ ███    ███ ███   ███    ▄█    ███
+#    ███    █▀  ████████▀  ████████▀   ▀██████▀   ▀█   █▀   ▄████████▀
 #----------------------------------------------------------------
+#
+#-------------------------------------------------------------------
 Addon:
   Stashes:
     ################################################
@@ -367,6 +429,17 @@ Addon:
     #######################################################
     enabled: true
     clearance: 1
+  Mail:
+    ####################################################
+    ##                                                ##
+    ## Allows clan's to send each-other gift's & mail ##
+    ##                                                ##
+    ####################################################
+    mail:
+      clearance: 0
+    gift:
+      clearance: 0
+    enabled: true
   Borders:
     ##################################################################
     ##                                                              ##
@@ -377,10 +450,26 @@ Addon:
   Kingdoms:
     ###########################################################################
     ##                                                                       ##
-    ## Enabling this at the moment will do nothing. Feature not yet-started. ##
+    ## Enabling this at the moment will do nothing. Feature not yet-finished ##
     ##                                                                       ##
     ###########################################################################
     enabled: false
+    required-creation-power: 180.00
+    roundtable:
+      # The consistent name of the hierarchy of clan users.
+      name: 'Roundtable'
+      # Kingdoms has a stacked permissions system for the roundtable only.
+      # Kingdoms by themselves simply follow normal clan permissions.
+      perms:
+        # 4 = HIGHEST
+        # 3 = HIGHER
+        # 2 = HIGH
+        # 1 = LOW
+        name-change: 2
+        invite: 3
+        promote: 4
+        demote: 4
+        kick: 4
   Map:
     #####################################################
     ##                                                 ##
@@ -389,6 +478,8 @@ Addon:
     ##          information for them in chat.          ##
     ##                                                 ##
     #####################################################
+    # NEW feature by Hempfest, enhances interaction with map symbols.
+    enhanced: true
     enabled: true
   Bounty:
     ##############################################################
@@ -410,81 +501,11 @@ Addon:
       called-message: '&6{PLAYER} &7from clan {CLAN} put a bounty on {TARGET} for &6&l$&e{BOUNTY}'
       # The message broadcast when a players bounty gets collected.
       defeat-message: '&c&o{KILLER} from clan {KILLER_CLAN} collected the &6${BOUNTY} &c&obounty for killing {PLAYER}'
-
-
-  ##---------------------------( Clans [Misc] required for below addons )---------------------------##
-  # =================================================================================================
-  #  ███╗   ███╗██╗███████╗ ██████╗================================================================
-  #  ████╗ ████║██║██╔════╝██╔════╝=============================[ Ask Hemp for a copy ]====================
-  #  ██╔████╔██║██║███████╗██║==================================[ $2 USD ]=========================
-  #  ██║╚██╔╝██║██║╚════██║██║=======================================================================
-  #  ██║ ╚═╝ ██║██║███████║╚██████╗================================================================
-  #  ╚═╝     ╚═╝╚═╝╚══════╝ ╚═════╝=================================================================
-  # ==============================================================================================
-  ##---------------------------( Clans [Misc] required for below addons )---------------------------##
-  ExpBottle:
-    ###############################################################
-    ##                                                           ##
-    ##       Allow players in clans to bottle experience.        ##
-    ##         Crafting recipe for xp containers here:           ##
-    ##  https://i.gyazo.com/9ab12102580335d588f635a9af10b350.png ##
-    ##                                                           ##
-    ###############################################################
-    clearance: 0
-    enabled: true
-  InstaSoup:
-    ###############################################################
-    ##                                                           ##
-    ##           When player's consume mushroom stew             ##
-    ## their health and food levels will heal by a small margin. ##
-    ##                                                           ##
-    ###############################################################
-    enabled: false
-  HardcapOptimizer:
-    ##################################################################
-    ##                                                              ##
-    ##       If a clan has more claimed land than max claims        ##
-    ## this addon will unclaim their claims to attempt rebalancing. ##
-    ##                                                              ##
-    ##################################################################
-    enabled: false
-  ClanMail:
-    ####################################################
-    ##                                                ##
-    ## Allows clan's to send each-other gift's & mail ##
-    ##                                                ##
-    ####################################################
-    mail:
-      clearance: 0
-    gift:
-      clearance: 0
-    enabled: true
-  CombatTag:
-    ######################################################################
-    ##                                                                  ##
-    ##         Add's combat cooldowns to prevent broken pvp.            ##
-    ## If a combat tagged player leaves the server they will be killed. ##
-    ##         If a combat tagged player attempts teleporting           ##
-    ##                     they will be denied.                         ##
-    ##                                                                  ##
-    ######################################################################
-    pvp-timer: 90
-    enabled: false
-  AntiAFK:
-    ################################################
-    ##                                            ##
-    ## Adds simple optimized anti-afk to the game ##
-    ##                                            ##
-    ################################################
-    afk-announce-min: 5
-    afk-kick-min: 15
-    enabled: false
-  ##---------------------------( Clans [Misc] required for above addons )---------------------------##
 ##------------------------
 ## -- DO NOT EDIT BELOW --
 # Authors: Hempfest, ms5984
 ##------------------------
-Version: 1.2.6
+Version: 1.3.0
 
 
 ## MESSAGES.yml
@@ -492,10 +513,13 @@ Version: 1.2.6
 #==================================================#
 ##  ██╗  ██╗███████╗██╗     ██████╗
 ##  ██║  ██║██╔════╝██║     ██╔══██╗
-##  ███████║█████╗  ██║     ██████╔╝  v[1.2.6]
+##  ███████║█████╗  ██║     ██████╔╝  v[1.3.0]
 ##  ██╔══██║██╔══╝  ██║     ██╔═══╝
-##  ██║  ██║███████╗███████╗██║  Turn in files :)
+##  ██║  ██║███████╗███████╗██║
 ##  ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝
+# Auto-translation can only happen with the help of you guys!
+# If you want the ability to simply type a command to translate to your
+# desired language each update, turn in your already translated language files!
 #==================================================#
 Title: '&r- Command help. (&7/clan #page&r)'
 Border: '&7&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
@@ -520,6 +544,12 @@ Commands:
   block:
     text: '&7|&e) &6/clan &fblock <&7playerName&f>'
     permission: 'block'
+  permit:
+    text: '&7|&e) &6/clan &fpermit <&7permName&f> <&7level&f>'
+    permission: 'permit'
+  permissions:
+    text: '&7|&e) &6/clan &fpermissions'
+    permission: 'permissions'
   kick:
     text: '&7|&e) &6/clan &fkick <&7playerName&f>'
     permission: 'kick'
@@ -527,14 +557,14 @@ Commands:
     text: '&7|&e) &6/clan &4war&f <&7clanName&f>'
     permission: 'war'
   war-set:
-    text: '&7|&e) &6/clan &4war&f <&7clanName&f> <timeInSeconds>'
+    text: '&7|&e) &6/clan &4war'
     permission: 'war'
-  peace:
-    text: '&7|&e) &6/clan &f&lpeace&f <&7clanName&f>'
-    permission: 'peace'
   forfeit:
-    text: '&7|&e) &6/clan &fforfeit'
+    text: '&7|&e) &6/clan &fforfeit,surrender'
     permission: 'forfeit'
+  truce:
+    text: '&7|&e) &6/clan &ftruce'
+    permission: 'truce'
   mode:
     text: '&7|&e) &6/clan &fmode <&apeace&f, &4war&f>'
     permission: 'mode'
@@ -571,6 +601,9 @@ Commands:
   tag:
     text: '&7|&e) &6/clan &ftag <&7newTag&f>'
     permission: 'tag'
+  logo:
+    text: '&7|&e) &6/clan &flogo &7| &f[&eedit, apply, save, color, print, redraw&r]'
+    permission: 'logo'
   friendlyfire:
     text: '&7|&e) &6/clan &ffriendlyfire'
     permission: 'friendlyfire'
@@ -655,6 +688,8 @@ Response:
   nickname: '&3&oChat nickname updated to: &f{0}'
   member-bio: '&b&oClan bio has been updated to: &f{0}'
   peace-mode: '&f&oYou are now in peace mode.'
+  pass-owner: '&d&lYou have passed ownership to user {0}'
+  now-owner: '&aPlayer {0} passed ownership of the clan to you.'
   peace: '&7(&4!&7) &a&l{0} &f&lIS NOW IN PEACEFUL MODE.'
   war: '&7(&4!&7) &4&L{0} &6&lIS NOW IN &4&lWAR MODE.'
   friendly-fire-on: '&c{0} turned friendlyfire on'
@@ -694,7 +729,7 @@ Response:
   no-base: '&c&oYour clan doesn''t have a base set.'
   no-claims: 'Your clan has no land to unclaim. Consider obtaining some?'
   no-clearance: '&cYou do not have clan clearance.'
-  no-permission: '&cYou do not have permission &4''{0}'''
+  no-permission: '&cYou do not have permission &4{0}'
   no-removal: '&c&oThis clan initiated you as an &4enemy. &cUnable to pardon.'
   friendly-fire: '&cYou cannot hurt allies!'
   clan-unknown: '&c{0} was not found.'
@@ -713,8 +748,9 @@ Response:
   already-at-war: '&c&oAlready in a war.'
   hard-max-claims: '&c&oClaim hardcap reached. You have as much land as you can get!'
   clan-max-claims: '&c&oMax claim limit reached grow your clan power and size to obtain more land.'
-  already-max-claims: '&c&oMax claim limit reached, contact a staff member for more info.'
+  already-max-claims: '&c&oMax claim limit reached, contact a staff member for more run.'
   already-neutral: '&fYou are already neutral with {0}'
+  already-allies: '&c&oYou are already allies with this clan. To become neutral type &7/clan ally remove {0}'
   already-enemies: '&c&oYou are already enemies with this clan. To become neutral type &7/clan enemy remove {0}'
   already-requested: '&e&oWaiting on a response from &f{0}'
   already-peace: '&cYou are already in peaceful mode.'
@@ -761,6 +797,7 @@ Response:
   nick: '&7|&e) &fInvalid usage : /clan nickname <newNickname>'
   promote: '&7|&e) &fInvalid usage : /clan promote <playerName>'
   demote: '&7|&e) &fInvalid usage : /clan demote <playerName>'
+  permit: '&7|&e) &fInvalid usage : /clan permit <permission> <level>'
   ally: '&7|&e) &fInvalid usage : /clan ally <clanName>'
   enemy: '&7|&e) &fInvalid usage : /clan enemy <clanName>'
   color: '&7|&e) &fInvalid usage : /clan color <newTagColor>'
@@ -801,29 +838,63 @@ Response:
 #==================================#
 # MENU-SIZES: ONE, TWO, THREE, FOUR, FIVE, SIX
 pagination-size: THREE
+
+menu-format:
+  # {0} = Clan Color
+  # {1} = Clan Description
+  # {2} = Clan Power
+  # {3} = Clan Base Validation
+  # {4} = Clan Land Owned
+  # {5} = Clan PVP Mode
+  # {6} = Clan Members (Partial)
+  # {7} = Clan Allies (Partial)
+  # {8} = Clan Enemies (Partial)
+  # {9} = Clan Color (Normal)
+  clan:
+    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '&3Color: {0}'
+    - '&3Description: {1}'
+    - '&3Power: {2}'
+    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '&3Has base: {3}'
+    - '&3Land Owned: &f({4}&f)'
+    - '&3Mode: {5}'
+    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '&7Members: {6}'
+    - '&7Allies: {7}'
+    - '&7Enemies: {8}'
+    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '&b&oClick to reveal clan members.'
+
 menu-items:
-  navigate: DARK_OAK_BUTTON
+  # Setup custom heads from the "heads.data" file.
+  navigate_left: Left_Button
+  navigate_right: Right_Button
   back: BARRIER
   top-list: GOLD_BLOCK
   roster-list: PAPER
-  clan: PAPER
+  clan: Clan
   player: PLAYER_HEAD
 
 menu-titles:
   top-list: '&3&oClan Leaderboard &0&l»'
   roster-list: '&3&oComplete Server Roster &0&l»'
   member-list: 'Members &0&l»'
+  # {0} = Clan Associate
   member-information: '{0}''s &3&oclan information &0&l»'
   list-types: '&3&oView &0&l»'
 
 menu-categories:
   top-list: '&7[&6Leaderboard&7]'
   roster-list: '&7[&bRoster&7]'
+  # {0} = Clan Color
+  # {1} = Clan Name
+  # {2} = Clan ID Short
+  clan: '&6&lTag: {0}{1} {0}(&3#{0}{2})'
 
 gui-navigation:
   back: '&eClick to: &cgo back.'
   left: 'Click to go left'
   right: 'Click to go right'
-
 
 ```
