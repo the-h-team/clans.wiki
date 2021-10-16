@@ -15,7 +15,9 @@
 ---
 - [**External addons**]()
     - [WorldGuard](https://github.com/Hempfest/ClansFlag/releases/latest)
-    - [PreciousStones:elBukkit](https://github.com/Hempfest/ClansPrecious/releases/latest)
+    - [Trackers|Trackers]
+    - [Tokens|Tokens]
+    - [Dice|Dice]
 ---
 ![](https://i.imgur.com/9Tu9JAN.png)
 Need back to the spigot page? ([CLICK](https://www.spigotmc.org/resources/clans-pro-modular-configurable-1-14-1-16.87515/))
