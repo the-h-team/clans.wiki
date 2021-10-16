@@ -4,7 +4,7 @@ Clans pro offers you the ability to configure your own custom skull values!
 Using Labyrinth's CustomHead loader simply define the heads you want to use in the `heads.data` file!
 Each key can be called whatever, its simply there as a placeholder, numbers/letters/words, use whatever!
 
-For a more in depth explanation to how labyrinths head loading works visit: https://github.com/the-h-team/Labyrinth/wiki/Custom-Heads
+For a more in depth explanation to how labyrinths head loading works visit: [[https://github.com/the-h-team/Labyrinth/wiki/Custom-Heads|here]]
 
 ```JSON
 {
