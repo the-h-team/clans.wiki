@@ -1,1 +1,48 @@
 === GUI Information ===
+Clans pro offers you the ability to configure your own custom skull values!
+
+Using Labyrinth's CustomHead loader simply define the heads you want to use in the `heads.data` file!
+Each key can be called whatever, its simply there as a placeholder, numbers/letters/words, use whatever!
+
+For a more in depth explanation to how labyrinths head loading works visit: https://github.com/the-h-team/Labyrinth/wiki/Custom-Heads
+
+```JSON
+{
+  "My_heads": {
+    "1": {
+      "custom": true,
+      "name": "Clan",
+      "category": "ClansPro",
+      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjg1YThiYTRkZThlYjdlMjgzNzRlMDJiMDNjZmRiZTIyYmRjNjAzMWMzNmFjYjJlZWEyZGVkN2RkZWQ4MzE5NCJ9fX0"
+    },
+    "2": {
+      "custom": true,
+      "name": "Left_Button",
+      "category": "ClansPro",
+      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzdhZWU5YTc1YmYwZGY3ODk3MTgzMDE1Y2NhMGIyYTdkNzU1YzYzMzg4ZmYwMTc1MmQ1ZjQ0MTlmYzY0NSJ9fX0"
+    },
+    "3": {
+      "custom": true,
+      "name": "Right_Button",
+      "category": "ClansPro",
+      "value": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjgyYWQxYjljYjRkZDIxMjU5YzBkNzVhYTMxNWZmMzg5YzNjZWY3NTJiZTM5NDkzMzgxNjRiYWM4NGE5NmUifX19"
+    }
+  }
+}
+```
+
+Once you have your heads configured you can now use them with the GUI!
+
+The default items above are already setup by default like so:
+
+```YAML
+menu-items:
+  # Setup custom heads from the "heads.data" file.
+  navigate_left: Left_Button # our left button
+  navigate_right: Right_Button # our right button
+  back: BARRIER
+  top-list: GOLD_BLOCK
+  roster-list: PAPER
+  clan: Clan # Our clan item
+  player: PLAYER_HEAD
+```
