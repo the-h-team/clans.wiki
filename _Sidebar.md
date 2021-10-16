@@ -5,7 +5,7 @@
         - [Included Addons](https://github.com/the-h-team/ClansPro/wiki#included-addons)
         - [PvP Modes](https://github.com/the-h-team/ClansPro/wiki/PvP-Modes)
     - [**Setup**]()
-        - [Configurable GUI]()
+        - [Configurable GUI](https://github.com/the-h-team/ClansPro/wiki/GUI)
         - [Multi-world]()
 - [**Developers**](https://github.com/the-h-team/ClansPro/wiki/Development)
     - [Addon Creation](https://github.com/the-h-team/ClansPro/wiki/Initializing-a-Clans-Addon)
