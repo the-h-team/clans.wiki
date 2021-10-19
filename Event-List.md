@@ -1,4 +1,7 @@
 
+All events in pro utilize the vent system from labyrinth.
+Click [here](https://github.com/the-h-team/Labyrinth/wiki/Custom-Events) to learn more.
+
 ```JAVA
 public class ExampleEventList {
 
