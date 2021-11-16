@@ -7,7 +7,7 @@ public class ExampleEventList {
 
         // Customize all chat channels.
 	@Subscribe
-	public void clanEvent(ClanChatEvent e) {
+	public void clanEvent(AssociateChatEvent e) {
 
 	}
 
@@ -32,43 +32,43 @@ public class ExampleEventList {
 
         // When a clan member attempts updating the clan base modify what happens
 	@Subscribe
-	public void clanEvent(ClanBaseUpdateEvent e) {
+	public void clanEvent(AssociateUpdateBaseEvent e) {
 
 	}
 
         // When a clan is created (pro creation) [Not Cancellable]
 	@Subscribe
-	public void clanEvent(ClanCreatedEvent e) {
+	public void clanEvent(ClanFreshlyFormedEvent e) {
 
 	}
 
         // When a clan is in creation (pre creation) [Cancellable]
 	@Subscribe
-	public void clanEvent(ClanCreateEvent e) {
+	public void clanEvent(PlayerCreateClanEvent e) {
 
 	}
 
         // When a clan member attempts leaving the clan modify what happens.
 	@Subscribe
-	public void clanEvent(ClanLeaveEvent e) {
+	public void clanEvent(AssociateQuitEvent e) {
 
 	}
 
         // When a clan user attempts claiming land modify what happens
 	@Subscribe
-	public void clanEvent(LandPreClaimEvent e) {
+	public void clanEvent(AssociateClaimEvent e) {
 
 	}
 
         // When a clan user attempts un-claiming land modify what happens
 	@Subscribe
-	public void clanEvent(LandUnClaimEvent e) {
+	public void clanEvent(AssociateUnClaimEvent e) {
 
 	}
 
         // When a clan user has already claimed land modify what happens.
 	@Subscribe
-	public void clanEvent(LandClaimedEvent e) {
+	public void clanEvent(AssociateObtainLandEvent e) {
 
 	}
 
@@ -93,25 +93,13 @@ public class ExampleEventList {
 
         // Insert custom information into the clan command help menu
 	@Subscribe
-	public void clanEvent(CommandHelpInsertEvent e) {
-
-	}
-
-        // Insert your own custom clan sub-commands
-	@Subscribe
-	public void clanEvent(CommandInsertEvent e) {
+	public void clanEvent(CommandInformationAdaptEvent e) {
 
 	}
 
         // Insert custom information when clan members use sub-command "info" with a target
 	@Subscribe
 	public void clanEvent(OtherInformationAdaptEvent e) {
-
-	}
-
-        // Insert custom clan sub-command tab completions
-	@Subscribe
-	public void clanEvent(TabInsertEvent e) {
 
 	}
 
@@ -134,13 +122,13 @@ public class ExampleEventList {
 	}
 
         // Modify what happens what the "/c map" map get's drawn
-	@EventHandler
+	@Subscribe
 	public void clanEvent(AsyncMapDrawEvent e) {
 
 	}
 
         // Modify the "/c map" formatting.
-	@EventHandler
+	@Subscribe
 	public void clanEvent(AsyncMapFormatEvent e) {
 
 	}
