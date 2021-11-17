@@ -13,6 +13,7 @@
     - [Cooldowns](https://github.com/the-h-team/ClansPro/wiki/Cooldowns)
     - [Event List](https://github.com/the-h-team/ClansPro/wiki/Event-List)
       - [Clan]()
+      - [Bank]()
       - [Claim]()
       - [Player]()
       - [Insignia]()
