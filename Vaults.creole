@@ -1,1 +1,14 @@
-=== Vaults === 
+This addon adds a double chest sized inventory to the game for each clan, allowing them to share a private storage space live!
+
+Configuration preview:
+```YAML
+  Vaults:
+    #######################################################
+    ##                                                   ##
+    ## A virtual clan vault inventory for storing items. ##
+    ##            Default clearance is 1                 ##
+    ##                                                   ##
+    #######################################################
+    enabled: true
+    clearance: 1
+``` 
