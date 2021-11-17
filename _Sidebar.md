@@ -12,6 +12,12 @@
     - [Clan Building](https://github.com/the-h-team/ClansPro/wiki/Clan-Blueprints)
     - [Cooldowns](https://github.com/the-h-team/ClansPro/wiki/Cooldowns)
     - [Event List](https://github.com/the-h-team/ClansPro/wiki/Event-List)
+      - [Clan]()
+      - [Claim]()
+      - [Player]()
+      - [Insignia]()
+      - [Associate]()
+
 ---
 - [**External addons**]()
     - [WorldGuard](https://github.com/Hempfest/ClansFlag/releases/latest)
