@@ -1,1 +1,14 @@
-=== Stashes === 
+Stashes adds a really hidden small 9 slot inventory space to the game for each clan, this inventory space shares the same live properties as vaults does only this can only be accessed from within a clans given base chunk.
+
+Configuration preview:
+```YAML
+  Stashes:
+    ################################################
+    ##                                            ##
+    ## A private clan inventory with only 9 slots ##
+    ##         Default clearance is 2             ##
+    ##                                            ##
+    ################################################
+    enabled: true
+    clearance: 2
+```
