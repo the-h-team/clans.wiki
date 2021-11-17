@@ -13,6 +13,7 @@ ClansPro is a premium alternative to Factions with unique clan features & chunk 
 | [[Land Claiming|Land Claiming]] | An embedded, togglable clan land claiming system with toggleable addons such as [[Borders|Borders]] and [[Map|Map]] that display visual representations of land based on player location.|
 | [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]] | Every addon is currently available for use at all times (e.g., the Dynmap addon will register automatically once Dynmap is detected in your plugins)! |
 | Multi-language Support | You can configure and format the plugin's messages to your language! |
+| [[Controllable Permissions|Controllable Permissions]] | Clans can customize their own rank permissions! |
 | [[Configurable GUI|GUI]] | The server roster list GUI is completely customizable. |
 | [[API Structure|API]] | For developers--the structure is very similar to ClansFree but is more complete. |
 | Blacklisting | Block specific/racial clan names and take action based upon the word and block color codes from being used suck as **&k** |
@@ -23,6 +24,7 @@ ClansPro is a premium alternative to Factions with unique clan features & chunk 
 
 === Supported Region Plugins ===
 * [[WorldGuard (Through Addon)|https://dev.bukkit.org/projects/worldguard]]
+* [[GriefPrevention|GriefPrevention]]
 === Included Addons === 
 * [[Banks|Banks]]
 * [[Bounty|Bounty]]
