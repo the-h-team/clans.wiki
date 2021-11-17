@@ -36,7 +36,7 @@ public class ExampleAddon extends ClanAddon {
         // Apply any information to be ran when the addon gets picked up here.
 	@Override
 	public void onLoad() {
-		register(new ExampleListener());
+		getContext().stage(new ExampleListener());
 	}
 
         // Apply any information to be ran when the addon gets enabled here.
