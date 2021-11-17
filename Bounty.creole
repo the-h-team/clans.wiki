@@ -1,3 +1,26 @@
-=== Bounty === 
 When enabled in the config Bounty's can be a fun way to balance economy and gain clan power by setting a bounty on another player and let your clan mates reap the rewards by killing the player with the bounty.
+
+Configuration preview:
+```YAML
+  Bounty:
+    ##############################################################
+    ##                                                          ##
+    ## Requires Vault or Enterprise. Place bounties on players! ##
+    ##                                                          ##
+    ##############################################################
+    enabled: true
+    settings:
+      # Choose where the rewarded money gets sent. To the killer or the killers clan?
+      # Valid types: [ PLAYER, CLAN ]
+      deposit-type: PLAYER
+      # Whether or not to announce retrieval of the bounty globally.
+      announce-defeat: true
+      # Turning this to false will take the money from the players clan bank if possible or if not in a clan no money will be taken from the killed player.
+      # Otherwise the money will be taken from the killed player's wallet.
+      take-from-killed: true
+      # The message broadcast when a bounty gets called on a player.
+      called-message: '&6{PLAYER} &7do clã {CLAN} colocou uma recompensa em {TARGET} por &6&l$&e{BOUNTY}'
+      # The message broadcast when a players bounty gets collected.
+      defeat-message: '&c&o{KILLER} do clã {KILLER_CLAN} coletou o &6${BOUNTY} &c&orecompensa por matar {PLAYER}'
+```
 
