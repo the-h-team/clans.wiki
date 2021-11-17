@@ -187,5 +187,96 @@ public class ExampleEventList {
 
 	}
 
+	// Called when a clan associate is editing their insignia and they're changing colors
+	@Subscribe
+	public void clanEvent(AssociateChangeBrushColorEvent e) {
+
+	}
+
+	// Called when a clan associate displays either their own or another clans information
+	// Alternatively called when a normal (non-associate) player views another clans information.
+	@Subscribe
+	public void clanEvent(AssociateDisplayInfoEvent e) {
+
+	}
+
+	// Called when a clan associate is either promoted or demoted
+	@Subscribe
+	public void clanEvent(AssociateRankManagementEvent e) {
+
+	}
+
+	// Called when a clan associate attempts to teleport to somewhere.
+	@Subscribe
+	public void clanEvent(AssociateTeleportEvent e) {
+
+	}
+
+	// Called when a clan only cooldown expires.
+	@Subscribe
+	public void clanEvent(ClanCooldownCompleteEvent e) {
+
+	}
+
+	// Called when a clan associate successfully attempts to kick another associate from the clan
+	@Subscribe
+	public void clanEvent(AssociateKickAssociateEvent e) {
+
+	}
+
+	// Called when a clan removes an associate
+	@Subscribe
+	public void clanEvent(ClanKickAssociateEvent e) {
+
+	}
+
+	// Called when a clan attempts to forcefully remove another clans claim.
+	@Subscribe
+	public void clanEvent(ClanOverpowerClaimEvent e) {
+
+	}
+
+	// Called when a clan insignia is attempting to be built.
+	@Subscribe
+	public void clanEvent(InsigniaBuildCarrierEvent e) {
+
+	}
+
+	// Called when a player cooldown expires.
+	@Subscribe
+	public void clanEvent(PlayerCooldownCompleteEvent e) {
+
+	}
+
+	// Called when a players cursor moves over the hitbox of a logo carrier
+	@Subscribe
+	public void clanEvent(PlayerLookAtCarrierEvent e) {
+
+	}
+
+	// Called any time the clans are re-loaded.
+	@Subscribe
+	public void clanEvent(ClansLoadingProcedureEvent e) {
+
+	}
+
+	// Called any time all claims are re-loaded
+	@Subscribe
+	public void clanEvent(ClaimsLoadingProcedureEvent e) {
+
+	}
+
+	// Called when a clan associate is created from a tamable entity
+	@Subscribe
+	public void clanEvent(AssociateFromAnimalEvent e) {
+
+	}
+
+	// Called when a clan associate receives a message from a chat channel
+	@Subscribe
+	public void clanEvent(AssociateMessageReceiveEvent e) {
+
+	}
+
 }
 ```
