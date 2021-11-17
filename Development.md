@@ -50,9 +50,9 @@ public class Test {
 
 		// Access a clan multiple ways. (Same instance)
 		Clan clan = associate.getClan();
-		Clan clan = api.getClan(associate.getClanID().toString());
-		Clan clan = api.getClan(p.getUniqueId());
-		Clan clan = api.getClan(p).orElse(null);
+		Clan clan = api.getClanManager().getClan(associate.getClanID());
+		Clan clan = api.getClanManager().getClan(p.getUniqueId());
+		Clan clan = api.getClanManager().getClan(p).orElse(null);
 
 		// Access a required manager for specific actions.
 		ClanManager manager = api.getClanManager();
