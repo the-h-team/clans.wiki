@@ -9,7 +9,7 @@ public class ExampleAddon extends ClanAddon {
 
         // Whether or not to persist in enabling the addon on enable.
 	@Override
-	public boolean persist() {
+	public boolean isPersistent() {
 		return true;
 	}
 
