@@ -1,4 +1,15 @@
 === How borders work ===
 {{https://raw.githubusercontent.com/the-h-team/ClansPro/main/40ecb6f50917a508383d563956263b75.gif}}
 \\
-This is the beauty
+This addon simply tells you the relation you hold with the owners of a given claim, hearts would mean you are the owner of the claim, yellow particles would mean wilderness, white particles means neutral clan, green particles means allied clan and red particles means enemy clan.
+
+Configuration preview:
+```YAML
+  Borders:
+    ##################################################################
+    ##                                                              ##
+    ## Allows users to see chunk borders in relation to clan status ##
+    ##                                                              ##
+    ##################################################################
+    enabled: true
+```
