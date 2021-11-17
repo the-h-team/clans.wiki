@@ -2,15 +2,69 @@
 All events in pro utilize the vent system from labyrinth.
 Click [here](https://github.com/the-h-team/Labyrinth/wiki/Custom-Events) to learn more.
 
+## Clan Events
 ```JAVA
-public class ExampleEventList {
-
-        // Customize all chat channels.
+        // When a clan is created (pro creation) [Not Cancellable]
 	@Subscribe
-	public void clanEvent(AssociateChatEvent e) {
+	public void clanEvent(ClanFreshlyFormedEvent e) {
 
 	}
 
+	// Called when a clan only cooldown expires.
+	@Subscribe
+	public void clanEvent(ClanCooldownCompleteEvent e) {
+
+	}
+
+	// Called when a clan removes an associate
+	@Subscribe
+	public void clanEvent(ClanKickAssociateEvent e) {
+
+	}
+
+	// Called when a clan attempts to forcefully remove another clans claim.
+	@Subscribe
+	public void clanEvent(ClanOverpowerClaimEvent e) {
+
+	}
+
+	// Called any time the clans are re-loaded.
+	@Subscribe
+	public void clanEvent(ClansLoadingProcedureEvent e) {
+
+	}
+```
+
+## Bank Events
+```JAVA
+        // Modify a clan bank creation event
+	@Subscribe
+	public void clanEvent(AsyncNewBankEvent e) {
+
+	}
+
+        // Modify what happens pre-status within a bank transaction
+	@Subscribe
+	public void clanEvent(BankPreTransactionEvent e) {
+
+	}
+
+        // Modify what happens within a bank transaction event
+	@Subscribe
+	public void clanEvent(BankTransactionEvent e) {
+
+	}
+
+        // Modify what happens when a balance is applied within a transaction.
+	@Subscribe
+	public void clanEvent(BankSetBalanceEvent e) {
+
+	}
+
+```
+
+## Claim Events
+```JAVA
         // Modify what happens on clan claim interactions.
 	@Subscribe
 	public void clanEvent(ClaimInteractEvent e) {
@@ -30,48 +84,6 @@ public class ExampleEventList {
 
 	}
 
-        // When a clan member attempts updating the clan base modify what happens
-	@Subscribe
-	public void clanEvent(AssociateUpdateBaseEvent e) {
-
-	}
-
-        // When a clan is created (pro creation) [Not Cancellable]
-	@Subscribe
-	public void clanEvent(ClanFreshlyFormedEvent e) {
-
-	}
-
-        // When a clan is in creation (pre creation) [Cancellable]
-	@Subscribe
-	public void clanEvent(PlayerCreateClanEvent e) {
-
-	}
-
-        // When a clan member attempts leaving the clan modify what happens.
-	@Subscribe
-	public void clanEvent(AssociateQuitEvent e) {
-
-	}
-
-        // When a clan user attempts claiming land modify what happens
-	@Subscribe
-	public void clanEvent(AssociateClaimEvent e) {
-
-	}
-
-        // When a clan user attempts un-claiming land modify what happens
-	@Subscribe
-	public void clanEvent(AssociateUnClaimEvent e) {
-
-	}
-
-        // When a clan user has already claimed land modify what happens.
-	@Subscribe
-	public void clanEvent(AssociateObtainLandEvent e) {
-
-	}
-
         // Runs 24/7 in the condition that players are online. Refreshes every 1 second. (Light)
         // Modify what happens when the raidshield changes its status
 	@Subscribe
@@ -85,21 +97,18 @@ public class ExampleEventList {
 
 	}
 
-        // Insert custom information when clan members use sub-command "info" with no target
+	// Called any time all claims are re-loaded
 	@Subscribe
-	public void clanEvent(ClanInformationAdaptEvent e) {
+	public void clanEvent(ClaimsLoadingProcedureEvent e) {
 
 	}
+```
 
-        // Insert custom information into the clan command help menu
+## Player Events
+```JAVA
+        // When a clan is in creation (pre creation) [Cancellable]
 	@Subscribe
-	public void clanEvent(CommandInformationAdaptEvent e) {
-
-	}
-
-        // Insert custom information when clan members use sub-command "info" with a target
-	@Subscribe
-	public void clanEvent(OtherInformationAdaptEvent e) {
+	public void clanEvent(PlayerCreateClanEvent e) {
 
 	}
 
@@ -139,51 +148,78 @@ public class ExampleEventList {
 
 	}
 
-        // Modify what happens when a user interacts with a clan stash
+	// Called when a player cooldown expires.
 	@Subscribe
-	public void clanEvent(StashInteractEvent e) {
+	public void clanEvent(PlayerCooldownCompleteEvent e) {
+
+	}
+```
+
+## Command Events
+```JAVA
+        // Insert custom information when clan members use sub-command "info" with no target
+	@Subscribe
+	public void clanEvent(ClanInformationAdaptEvent e) {
 
 	}
 
-        // Modify what happens when a user opens a clan stash
+        // Insert custom information into the clan command help menu
 	@Subscribe
-	public void clanEvent(StashOpenEvent e) {
+	public void clanEvent(CommandInformationAdaptEvent e) {
+
+	}
+```
+
+## Insignia Events
+```JAVA
+	// Called when a clan insignia is attempting to be built.
+	@Subscribe
+	public void clanEvent(InsigniaBuildCarrierEvent e) {
 
 	}
 
-        // Modify what happens when a user interacts with a clan vault
+	// Called when a players cursor moves over the hitbox of a logo carrier
 	@Subscribe
-	public void clanEvent(VaultInteractEvent e) {
+	public void clanEvent(PlayerLookAtCarrierEvent e) {
+
+	}
+```
+
+## Associate Events
+```JAVA
+        // Customize all chat channels.
+	@Subscribe
+	public void clanEvent(AssociateChatEvent e) {
 
 	}
 
-        // Modify what happens when a user opens a clan vault
+        // When a clan member attempts updating the clan base modify what happens
 	@Subscribe
-	public void clanEvent(VaultOpenEvent e) {
+	public void clanEvent(AssociateUpdateBaseEvent e) {
 
 	}
 
-        // Modify a clan bank creation event
+        // When a clan member attempts leaving the clan modify what happens.
 	@Subscribe
-	public void clanEvent(AsyncNewBankEvent e) {
+	public void clanEvent(AssociateQuitEvent e) {
 
 	}
 
-        // Modify what happens pre-status within a bank transaction
+        // When a clan user attempts claiming land modify what happens
 	@Subscribe
-	public void clanEvent(BankPreTransactionEvent e) {
+	public void clanEvent(AssociateClaimEvent e) {
 
 	}
 
-        // Modify what happens within a bank transaction event
+        // When a clan user attempts un-claiming land modify what happens
 	@Subscribe
-	public void clanEvent(BankTransactionEvent e) {
+	public void clanEvent(AssociateUnClaimEvent e) {
 
 	}
 
-        // Modify what happens when a balance is applied within a transaction.
+        // When a clan user has already claimed land modify what happens.
 	@Subscribe
-	public void clanEvent(BankSetBalanceEvent e) {
+	public void clanEvent(AssociateObtainLandEvent e) {
 
 	}
 
@@ -212,57 +248,9 @@ public class ExampleEventList {
 
 	}
 
-	// Called when a clan only cooldown expires.
-	@Subscribe
-	public void clanEvent(ClanCooldownCompleteEvent e) {
-
-	}
-
 	// Called when a clan associate successfully attempts to kick another associate from the clan
 	@Subscribe
 	public void clanEvent(AssociateKickAssociateEvent e) {
-
-	}
-
-	// Called when a clan removes an associate
-	@Subscribe
-	public void clanEvent(ClanKickAssociateEvent e) {
-
-	}
-
-	// Called when a clan attempts to forcefully remove another clans claim.
-	@Subscribe
-	public void clanEvent(ClanOverpowerClaimEvent e) {
-
-	}
-
-	// Called when a clan insignia is attempting to be built.
-	@Subscribe
-	public void clanEvent(InsigniaBuildCarrierEvent e) {
-
-	}
-
-	// Called when a player cooldown expires.
-	@Subscribe
-	public void clanEvent(PlayerCooldownCompleteEvent e) {
-
-	}
-
-	// Called when a players cursor moves over the hitbox of a logo carrier
-	@Subscribe
-	public void clanEvent(PlayerLookAtCarrierEvent e) {
-
-	}
-
-	// Called any time the clans are re-loaded.
-	@Subscribe
-	public void clanEvent(ClansLoadingProcedureEvent e) {
-
-	}
-
-	// Called any time all claims are re-loaded
-	@Subscribe
-	public void clanEvent(ClaimsLoadingProcedureEvent e) {
 
 	}
 
@@ -277,6 +265,31 @@ public class ExampleEventList {
 	public void clanEvent(AssociateMessageReceiveEvent e) {
 
 	}
+```
 
-}
+## Vault & Stash Events
+```JAVA
+        // Modify what happens when a user interacts with a clan stash
+	@Subscribe
+	public void clanEvent(StashInteractEvent e) {
+
+	}
+
+        // Modify what happens when a user opens a clan stash
+	@Subscribe
+	public void clanEvent(StashOpenEvent e) {
+
+	}
+
+        // Modify what happens when a user interacts with a clan vault
+	@Subscribe
+	public void clanEvent(VaultInteractEvent e) {
+
+	}
+
+        // Modify what happens when a user opens a clan vault
+	@Subscribe
+	public void clanEvent(VaultOpenEvent e) {
+
+	}
 ```
