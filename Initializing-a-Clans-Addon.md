@@ -61,8 +61,8 @@ public class ExampleAddon extends ClanAddon {
 	public class ExampleListener {
 
 		@Subscribe
-		public void onChat(ClanChatEvent e) {
-			if (e.getChannel().equalsIgnoreCase("my_channel")) {
+		public void onChat(AssociateChatEvent e) {
+			if (e.getChannel().equals(Channel.valueOf("my-channel"))) {
 				e.setMessage("I am a carrot person.");
 			}
 		}
