@@ -12,12 +12,12 @@
     - [Clan Building](https://github.com/the-h-team/ClansPro/wiki/Clan-Blueprints)
     - [Cooldowns](https://github.com/the-h-team/ClansPro/wiki/Cooldowns)
     - [Event List](https://github.com/the-h-team/ClansPro/wiki/Event-List)
-      - [Clan]()
-      - [Bank]()
-      - [Claim]()
-      - [Player]()
-      - [Insignia]()
-      - [Associate]()
+      - [Clan](https://github.com/the-h-team/ClansPro/wiki/Event-List#clan-events)
+      - [Bank](https://github.com/the-h-team/ClansPro/wiki/Event-List#bank-events)
+      - [Claim](https://github.com/the-h-team/ClansPro/wiki/Event-List#claim-events)
+      - [Player](https://github.com/the-h-team/ClansPro/wiki/Event-List#player-events)
+      - [Insignia](https://github.com/the-h-team/ClansPro/wiki/Event-List#insignia-events)
+      - [Associate](https://github.com/the-h-team/ClansPro/wiki/Event-List#associate-events)
 
 ---
 - [**External addons**]()
