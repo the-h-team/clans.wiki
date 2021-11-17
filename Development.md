@@ -14,7 +14,7 @@
 <dependency>
 	    <groupId>com.github.the-h-team</groupId>
 	    <artifactId>ClansPro</artifactId>
-	    <version>1.3.0</version>
+	    <version>1.3.1</version>
 	</dependency>
 ```
 
@@ -28,7 +28,7 @@
 ```
 ```GRADLE
 	dependencies {
-	        implementation 'com.github.the-h-team:ClansPro:1.2.8_R3'
+	        implementation 'com.github.the-h-team:ClansPro:1.3.1'
 	}
 ```
 
