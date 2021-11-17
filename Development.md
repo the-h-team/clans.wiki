@@ -33,7 +33,9 @@
 ```
 
 **Basic API access.**
+All of the information you would need to access for primary api can be found within the `ClansAPI` interface.
 
+Simply use `ClansAPI#getInstance()` to start your modding!
 ```JAVA
 public class Test {
 
