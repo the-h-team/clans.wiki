@@ -20,7 +20,6 @@
       *** [[Associate|https://github.com/the-h-team/ClansPro/wiki/Event-List#associate-events]]
 
 * [[External addons]]
-    ** [[WorldGuard|https://github.com/Hempfest/ClansFlag/releases/latest]]
     ** [Trackers [Not Done]]
     ** [Tokens [Not Done]]
     ** [Dice [Not Done]]
