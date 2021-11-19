@@ -20,9 +20,9 @@
       *** [[Associate|https://github.com/the-h-team/ClansPro/wiki/Event-List#associate-events]]
 
 * [[External addons]]
-    ** [[Trackers [Not Done]]]
-    ** [[Tokens [Not Done]]]
-    ** [[Dice [Not Done]]]
+    ** [[Trackers [Not Done]]
+    ** [[Tokens [Not Done]]
+    ** [[Dice [Not Done]]
 
 {{https://i.imgur.com/9Tu9JAN.png|}}
 //
