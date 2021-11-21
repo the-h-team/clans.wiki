@@ -75,6 +75,7 @@ public class ExampleCooldown extends ClanCooldown {
 public ClanCooldown getCooldown(Clan c) {
 		return c.getCooldown("my-cooldown-name") != null ? c.getCooldown("my-cooldown-name") : CompletableFuture.supplyAsync(() -> {
 		ExampleCooldown cooldown = new ExampleCooldown(c.getClanId().toString());
+                cooldown.save();
 		return cooldown;
 	}).join();
 }
@@ -106,7 +107,6 @@ if (precondition met) {
 		// do my stuff & reset the time on the cooldown.
 
 		getCooldown(c).setCooldown();
-		getCooldown(c).save();
 	} else {
                 // Send the user the full time format from our custom object.
 		msg.send(getCooldown(c).fullTimeLeft());
