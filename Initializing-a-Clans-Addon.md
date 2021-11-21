@@ -58,7 +58,7 @@ public class ExampleAddon extends ClanAddon {
 ```JAVA
 // An example listener, go wild. Customize any event you please :)
 
-	public class ExampleListener {
+	public class ExampleListener implements Listener {
 
 		@Subscribe
 		public void onChat(AssociateChatEvent e) {
