@@ -49,8 +49,8 @@ public class ExampleCooldown extends ClanCooldown {
 		return Clan.action.format(Clan.action.format(Clan.action.format(Clan.action.format(ClansAPI.getData().getMessage("cooldown-active"), "%d", String.valueOf(getDaysLeft())), "%h", String.valueOf(getHoursLeft())), "%m", String.valueOf(getMinutesLeft())), "%s", String.valueOf(getSecondsLeft()));
 	}
 
-	@Override
-	public ClanCooldown getInstance() {
+	@Override // Now an optional thing, provide another cooldown reference to this cooldown.
+	public ClanCooldown getAttachment() {
 		return this;
 	}
 }
