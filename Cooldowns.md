@@ -39,7 +39,8 @@ public class ExampleCooldown extends ClanCooldown {
         // Get the cooldown directly from the clan files cache.
 	@Override
 	public long getCooldown() {
-		return new DataManager(clanId).getFile(FileType.CLAN_FILE).getConfig().getLong("cooldown.my-cooldown-name");
+                Node node = ClansAPI.getInstance().getClanManager().getClan(HUID.fromString(clanId)).getNode("cooldown.my-cooldown-name");
+		return node.toPrimitive().getLong();
 	}
 
         // Custom your own time format, here is the default one for example using the formatting from the config.
