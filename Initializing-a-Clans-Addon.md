@@ -69,7 +69,7 @@ public class ExampleAddon extends ClanAddon {
 
 	}
 ```
-Don't forget to access the ventmap service via `LabyrinthProvider#getService(Service.VENT)` to register any vent listener's
+Don't forget to access the ventmap service via `LabyrinthProvider#getService(Service.VENT)` to register any non associated vent listener's
 
 ## **NEWLY Added**
 As of 1.3.0 addons can now have dependencies **AND** loadbefore lists.
