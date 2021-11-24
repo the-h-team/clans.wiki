@@ -6,5 +6,9 @@ It uses minecraft world time. Since there are 24000 ticks in a Minecraft day you
 You can configure claim dependency allotting clans more or less on their claim cap. A clans claims is decided based on multiple factors, how many members the clan has, how much power, the balance. All these things are considered for the final claim allotment.
 
 ## Every server has a limit
-You can allot a specific amount of clan claims to each user or groups using permission nodes.
-With this even the weakest link of a clan can provide land for the group.
+You can allot a specific limit of clan claims to each user or groups using permission nodes.
+This 'limit' is the total amount of claims the clan can actually claim, it doesnt give them extra claims on their claim max but rather increases the overall amount of land they can own.
+With this even the weakest link of a clan can provide land for the group if in the right position.
+
+## Flags
+With the latest versions 1.3.1+ there are now flags for claims which act as property management for things such as enabling / disabling custom claim titles, blocking explosives from destroying your land or various other things now and soon to come.
