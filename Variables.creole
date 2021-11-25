@@ -4,6 +4,16 @@ Can also be found on PlaceholderAPI
 
     {{{%clanspro_clan_name%}}}
 
+    {{{%clanspro_land_status%}}}
+
+    {{{%clanspro_claim_chunk_map_(1-5)%}}}
+
+    {{{%clanspro_clan_name_colored%}}}
+
+    {{{%clanspro_clan_nick_name%}}}
+
+    {{{%clanspro_clan_nick_name_colored%}}}
+
     {{{%clanspro_clan_description%}}}
 
     {{{%clanspro_clan_color%}}}
