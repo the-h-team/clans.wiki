@@ -12,3 +12,6 @@ With this even the weakest link of a clan can provide land for the group if in t
 
 ## Flags
 With the latest versions 1.3.1+ there are now flags for claims which act as property management for things such as enabling / disabling custom claim titles, blocking explosives from destroying your land or various other things available and soon to come.
+
+## Custom Titles
+At the same time as the 1.3.1+ updates, players can setup custom claim titles, they will be disabled by default, to use your newly configured titles make sure that you have the "claim-titles" flag enabled in the claim you want the titles to be received in, this could be an individual claim or every claim you own! 
