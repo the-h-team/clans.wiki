@@ -85,3 +85,16 @@ Both a clan object and an associate object (a clan member) are inherently invasi
 		Entity e = entity.getAsEntity();
 		Clan c = entity.getAsClan();
 ```
+
+Now that you're familiar with base entity parsing, lets work with what's known as an "InvasiveEntity Tag" that describes the very base of the referenced entity. The tag follows less direct checks and will parse anything possible, it contains mirrored checks to that of InvasiveEntity for knowing if it belongs to a player, creature entity or other type of entity:
+```JAVA
+		InvasiveEntity.Tag tag = {TagHere};
+		boolean isPlayerAtAll = tag.isPlayer();
+		boolean isEntityAndNotPlayer = tag.isEntity();
+		boolean isClan = tag.isClan();
+		boolean isServer = tag.isServer();
+		
+		Clan c = tag.getClan();
+		Entity entity = tag.getEntity(); // works for online players too.
+		Player p = tag.getPlayer();
+```
