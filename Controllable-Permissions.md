@@ -1,1 +1,1 @@
-You setup the defaults, then have the option of letting your server players take it from their! Each clan can setup their own unique permission system!
+You setup the defaults, then have the option of letting your server players take it from there! Each clan can setup their own unique permission system!
