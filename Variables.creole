@@ -6,7 +6,7 @@ Can also be found on PlaceholderAPI
 
     {{{%clanspro_land_status%}}} - Get the relation status with the current claim youre in
 
-    {{{%clanspro_claim_chunk_map_(1-5)%}}} - Get relative claim map data in placeholder form (5x5)
+    {{{%clanspro_claim_chunk_map_line#%}}} - Get relative claim map data in placeholder form (5x5) (lines 1-5 available)
 
     {{{%clanspro_clan_name_colored%}}} - Get your clan name colored
 
