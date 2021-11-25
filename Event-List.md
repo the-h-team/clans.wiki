@@ -293,3 +293,18 @@ Click [here](https://github.com/the-h-team/Labyrinth/wiki/Custom-Events) to lear
 
 	}
 ```
+
+## Kingdom Events
+```JAVA
+        // Modify what happens when a kingdom completes a quest!
+	@Subscribe
+	public void clanEvent(KingdomQuestCompleteEvent e) {
+
+	}
+
+        // Modify what happens when a roundtable quest is completed!
+	@Subscribe
+	public void clanEvent(RoundtableQuestCompleteEvent e) {
+
+	}
+```
