@@ -65,3 +65,23 @@ public class Test {
 
 }
 ```
+
+## Structure
+Now let's talk about the api structure a little bit and how some of the interfaces connect to eachother.
+The easiest way to do this is to start with the base entity `InvasiveEntity` which represents in the clans systems an entity that
+has an ability to harbor and control land.
+
+Both a clan object and an associate object (a clan member) are inherently invasive entities. There are natural parsing methods within invasive entities that allow you to know what exact type of invasive entity you're dealing with:
+```JAVA
+		InvasiveEntity entity = {EntityHere};
+		boolean isPlayerAndNotAssociatedToAnything = entity.isPlayer();
+		boolean isAnEntityNotAPlayer = entity.isEntity();
+		boolean isAValidClanAssociate = entity.isAssociate();
+		boolean isTheServerNotAnEntity = entity.isServer();
+		boolean isATamableAnimalAssociate = entity.isTamable();
+
+		Clan.Associate a = entity.getAsAssociate();
+		OfflinePlayer p = entity.getAsPlayer();
+		Entity e = entity.getAsEntity();
+		Clan c = entity.getAsClan();
+```
