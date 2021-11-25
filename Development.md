@@ -86,7 +86,7 @@ Both a clan object and an associate object (a clan member) are inherently invasi
 		Clan c = entity.getAsClan();
 ```
 
-Now that you're familiar with base entity parsing, lets work with what's known as an "InvasiveEntity Tag" that describes the very base of the referenced entity. The tag follows less direct checks and will parse anything possible, it contains mirrored checks to that of InvasiveEntity for knowing if it belongs to a player, creature entity or other type of entity:
+Now that you're familiar with base entity parsing, lets work with what's known as an `InvasiveEntity Tag` that describes the very base of the referenced entity. The tag follows less direct checks and will parse anything possible, it contains mirrored checks to that of `InvasiveEntity` for knowing if it belongs to a player, creature entity or other type of entity:
 ```JAVA
 		InvasiveEntity.Tag tag = {TagHere};
 		boolean isPlayerAtAll = tag.isPlayer();
@@ -98,3 +98,14 @@ Now that you're familiar with base entity parsing, lets work with what's known a
 		Entity entity = tag.getEntity(); // works for online players too.
 		Player p = tag.getPlayer();
 ```
+
+Both a clan associate & a clan are **also** considered to be a `PersistentEntity`.
+A `PersistentEntity` is believed to be a type of entity capable of persisting attached data from/to hard storage, you feed it a keyed value and it retains it for a that given entity to be used at any time without prior loading/handling. All this interface does in total is delegate the `MemorySpace` interface from Labyrinth using its `Node` system for data control.
+
+Click [here](https://github.com/the-h-team/Labyrinth/wiki/File-Management) to learn more about the `Node` system.
+
+## Entity types
+
+* `DefaultAssociate` a type of invasive entity belonging to a clan that represents a free willed player.
+* `AnimalAssociate` a type of invasive entity belonging to a clan that represents a tamed pet.
+* `ServerAssociate` a type of invasive entity belonging to a clan that represents the server itself.
