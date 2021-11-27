@@ -74,14 +74,20 @@ public class ExampleAddon extends ClanAddon {
 Subscriptions are an alternative to listeners and can be used anywhere for convenience but act the same! 
 ```JAVA
 		//           \/ Pick a priority
-		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> ClanEvent.class, (event, subscription) -> {
+		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> AssociateChatEvent.class, (event, subscription) -> {
 			// setup subscription.
 		}).complete();
 
 		//           \/ Pick a priority
-		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> ClanEvent.class, "my_key", (event, subscription) -> {
+		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> AssociateChatEvent.class, "my_key", (event, subscription) -> {
 			// setup subscription.
 		}).complete();
+
+		//           \/ Pick a priority
+		ClanVentBus.LOW_PRIORITY.unsubscribeFrom(() -> AssociateChatEvent.class, "my_key").complete();
+
+		//                                                       \/ Pick a priority
+		Vent.Subscription<ClanEvent> subscription = ClanVentBus.LOW_PRIORITY.retrieve(() -> AssociateChatEvent.class, "my_key");
 
 		ClanVentBus.LOW_PRIORITY.deployFrom(new ClanEvent(false){}, clanEvent -> {
 			// modify clan event here before its even called.
