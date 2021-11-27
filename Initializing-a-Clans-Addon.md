@@ -73,7 +73,7 @@ public class ExampleAddon extends ClanAddon {
 ## Register subscriptions/call events
 ```JAVA
 		//           \/ Pick a priority
-		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> ClanEvent.class, (event, subscription) -> {
+		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> AssociateChatEvent.class, (event, subscription) -> {
 			// setup subscription.
 		}).complete();
 		
