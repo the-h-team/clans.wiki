@@ -4,3 +4,5 @@ If you're a peaceful clan that takes no part in pvp/raid activities then you're 
 If you're mode is set to peaceful this means your clan cannot raid, get RAIDED or manage relationships.
 
 Setting your clans pvp mode to war will then allow your clan to participate in pvp and or other activities.
+
+You can change the **Default** mode in the Config.yml for when a clan gets created. Optionally removing access to the /c mode command and forcing clans to be in specific game-modes at specific times :) (You can edit clan pvp modes in the settings gui aswell)
