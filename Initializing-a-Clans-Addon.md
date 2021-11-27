@@ -71,6 +71,7 @@ public class ExampleAddon extends ClanAddon {
 ```
 
 ## Register subscriptions/call events
+Subscriptions are an alternative to listeners and can be used anywhere for convenience but act the same! 
 ```JAVA
 		//           \/ Pick a priority
 		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> AssociateChatEvent.class, (event, subscription) -> {
