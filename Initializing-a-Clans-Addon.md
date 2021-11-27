@@ -69,7 +69,18 @@ public class ExampleAddon extends ClanAddon {
 
 	}
 ```
-Don't forget to access the ventmap service via `LabyrinthProvider#getService(Service.VENT)` to register any non associated vent listener's
+
+## Register subscriptions/call events
+```JAVA
+		//           \/ Pick a priority
+		ClanVentBus.LOW_PRIORITY.subscribeTo(() -> ClanEvent.class, (event, subscription) -> {
+			// setup subscription.
+		}).complete();
+		
+		ClanVentBus.LOW_PRIORITY.deployFrom(new ClanEvent(false){}, clanEvent -> {
+			// modify clan event here before its even called.
+		});
+```
 
 ## **NEWLY Added**
 As of 1.3.0 addons can now have dependencies **AND** loadbefore lists.
