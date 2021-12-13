@@ -28,6 +28,15 @@ Clans:
   ############################################################
   lang: 'en-US'
 
+  ############################################################
+  ## A single timer runs the whole show! Decide how frequent##
+  ## the timer runs here!                                   ##
+  ############################################################
+  timer:
+    # Valid thresholds: [ MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS ]
+    threshold: MILLISECONDS
+    time-span: 40
+
   ##############################################
   ##                                          ##
   ## Max amount of clans the server can have. ##
@@ -327,9 +336,10 @@ Formatting:
   # and you'll need to use the placeholders from the wiki within your chat management plugin.
   allow: true
   # What kind of file type should clans use for clan data?
+  #
   # If you are wanting to convert your in game data first go in game, use '/cla copy' after you do that
   # bring your server to a complete stop then change this value to JSON. After doing that delete the old yml files
-  # and start your server!
+  # and start your server! (Json -> Yaml Coming soon)
   #
   # Valid types = [ YAML, JSON ]
   file-type: YAML
@@ -339,12 +349,13 @@ Formatting:
     # {0} = Clan color, {1} = Clan name
     text: '&7[{0}{1}&7] '
   # Change number formatting lang. [en = English, fr = French, de = german, nl = Dutch]
-  # NOTE: REQUIRES a full server restart.
   locale: en
   # Change the max size a clan tag can be.
   tag-size: 15
-  # Allow for tasks to print debug messages in console?
-  console-debug: true
+  # Change the /clan info format to something simpler?
+  pretty-info: true
+  # Do things like debug possible corrupt clans on server start? (Displays info in console & log)
+  console-debug: false
   # Allow console to spy on messages from clan/ally chat channels
   chat-spy-console: true
   # Change the format for the /clan message command
@@ -382,6 +393,7 @@ Formatting:
     Channel:
       # {0} = Clan rank formatting, {1} = Clan name w/ color
       # Example w/ WORDLESS: (•❂•) [Test] <Hempfest> Hello world!
+      # This section is useless when used in tandem with some chat plugins!
       global: '&8(&b{0}&8)&r &8[&3{1}&8]&r'
 
       clan:
@@ -390,12 +402,21 @@ Formatting:
         divider: '&8: &r'
         highlight: '&8({2}{1}&8)'
         hover: 'My clan rank is: &a{3}'
+        # NEW! Words used from here will be filtered in game!
+        filters:
+          faggot: 'cake'
+          nigger: 'cheese'
+
       ally:
         # {0} = Player name, {1} = Clan name colored, {2} = Clan color, {3} = Player rank, {4} = Clan name colorless
         prefix: '&8(&2&lAC&8) &b{0} '
         divider: '&8: &r'
         highlight: '&8({2}{1}&8)'
         hover: 'My clan rank is: &d{3}'
+        # NEW! Words used from here will be filtered in game!
+        filters:
+          faggot: 'cake'
+          nigger: 'cheese'
 #-------------------------------------------------------------------
 #
 #----------------------------------------------------------------
@@ -450,7 +471,7 @@ Addon:
   Kingdoms:
     ###########################################################################
     ##                                                                       ##
-    ## Enabling this at the moment will do nothing. Feature not yet-finished ##
+    ## Kingdoms is a progression tracking feature with rewarding attributes  ##
     ##                                                                       ##
     ###########################################################################
     enabled: false
@@ -505,7 +526,7 @@ Addon:
 ## -- DO NOT EDIT BELOW --
 # Authors: Hempfest, ms5984
 ##------------------------
-Version: 1.3.0
+Version: 1.3.3
 
 
 ## MESSAGES.yml
@@ -513,7 +534,7 @@ Version: 1.3.0
 #==================================================#
 ##  ██╗  ██╗███████╗██╗     ██████╗
 ##  ██║  ██║██╔════╝██║     ██╔══██╗
-##  ███████║█████╗  ██║     ██████╔╝  v[1.3.0]
+##  ███████║█████╗  ██║     ██████╔╝  v[1.3.3]
 ##  ██╔══██║██╔══╝  ██║     ██╔═══╝
 ##  ██║  ██║███████╗███████╗██║
 ##  ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝
@@ -554,9 +575,6 @@ Commands:
     text: '&7|&e) &6/clan &fkick <&7playerName&f>'
     permission: 'kick'
   war:
-    text: '&7|&e) &6/clan &4war&f <&7clanName&f>'
-    permission: 'war'
-  war-set:
     text: '&7|&e) &6/clan &4war'
     permission: 'war'
   forfeit:
@@ -610,6 +628,9 @@ Commands:
   nickname:
     text: '&7|&e) &6/clan &fnickname <&7nickName&f>'
     permission: 'nickname'
+  display:
+    text: '&7|&e) &6/clan &fdisplay <&7nickName&f>'
+    permission: 'display'
   list:
     text: '&7|&e) &6/clan &flist'
     permission: 'list'
@@ -748,7 +769,7 @@ Response:
   already-at-war: '&c&oAlready in a war.'
   hard-max-claims: '&c&oClaim hardcap reached. You have as much land as you can get!'
   clan-max-claims: '&c&oMax claim limit reached grow your clan power and size to obtain more land.'
-  already-max-claims: '&c&oMax claim limit reached, contact a staff member for more run.'
+  already-max-claims: '&c&oMax claim limit reached, contact a staff member for more info.'
   already-neutral: '&fYou are already neutral with {0}'
   already-allies: '&c&oYou are already allies with this clan. To become neutral type &7/clan ally remove {0}'
   already-enemies: '&c&oYou are already enemies with this clan. To become neutral type &7/clan enemy remove {0}'
@@ -840,31 +861,7 @@ Response:
 pagination-size: THREE
 
 menu-format:
-  # {0} = Clan Color
-  # {1} = Clan Description
-  # {2} = Clan Power
-  # {3} = Clan Base Validation
-  # {4} = Clan Land Owned
-  # {5} = Clan PVP Mode
-  # {6} = Clan Members (Partial)
-  # {7} = Clan Allies (Partial)
-  # {8} = Clan Enemies (Partial)
-  # {9} = Clan Color (Normal)
-  clan:
-    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '&3Color: {0}'
-    - '&3Description: {1}'
-    - '&3Power: {2}'
-    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '&3Has base: {3}'
-    - '&3Land Owned: &f({4}&f)'
-    - '&3Mode: {5}'
-    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '&7Members: {6}'
-    - '&7Allies: {7}'
-    - '&7Enemies: {8}'
-    - '&f&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '&b&oClick to reveal clan members.'
+  clan: [ ] # This section is being removed for performance reasons.
 
 menu-items:
   # Setup custom heads from the "heads.data" file.
@@ -887,7 +884,7 @@ menu-titles:
 menu-categories:
   top-list: '&7[&6Leaderboard&7]'
   roster-list: '&7[&bRoster&7]'
-  # {0} = Clan Color
+  # {0} = Clan BukkitColor
   # {1} = Clan Name
   # {2} = Clan ID Short
   clan: '&6&lTag: {0}{1} {0}(&3#{0}{2})'
@@ -896,5 +893,6 @@ gui-navigation:
   back: '&eClick to: &cgo back.'
   left: 'Click to go left'
   right: 'Click to go right'
+
 
 ```
