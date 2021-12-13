@@ -20,7 +20,7 @@
       *** [[Associate|https://github.com/the-h-team/ClansPro/wiki/Event-List#associate-events]]
 
 * [[External addons]]
-    ** [[Trackers [Not Done]|]]
+    ** [[Trackers |https://www.spigotmc.org/resources/clans-tracking-player-locating.98359/]]
     ** [[Tokens [Not Done]|]]
     ** [[Dice [Not Done]|]]
 
