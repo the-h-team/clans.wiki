@@ -56,7 +56,7 @@ Clans:
     # Allow a cooldown every use of mode switch? If so how long.
     timer:
       use: true
-      cooldown-in-seconds: 1800
+      cooldown: '0d 0hr 30m 0s'
     # Charge for pvp mode change? If so how much.
     charge: false
     amount: 420.0
@@ -94,6 +94,8 @@ Clans:
   ##                    ##
   ########################
   banks:
+    # Allow clans to enable the bank functions?
+    enabled: true
     # Let a clans bank balance effect their total power level.
     influence: true
     # Configure starting balance of clan banks
@@ -114,10 +116,7 @@ Clans:
   ## Clan WORLD whitelist. ##
   ##                       ##
   ###########################
-  world-whitelist:
-    - world
-    - world_nether
-    - world_the_end
+  world-whitelist: [ "world", "world_nether", "world_the_end" ]
 
   ##########################
   ##                      ##
@@ -137,8 +136,7 @@ Clans:
   ##                      ##
   ##########################
   # Any color-codes attempted to be used from this list will NOT be allowed.
-  color-blacklist:
-    - '&k'
+  color-blacklist: [ "&k" ]
 
   #########################
   ##                     ##
@@ -151,6 +149,12 @@ Clans:
     charge: false
     # The amount to charge users for +1 land.
     amount: 420.0
+    # NEW! Modes: [PERCENTAGE, ADD, STATIC] Use along-side claim charging for a more in depth cost system!
+    # PERCENTAGE will use a configurable percentage for the progressive equation, (current_claims * charge) * percentage
+    # STATIC use the exact amount configured above for cost, (charge)
+    # ADD use claim amount * charge amount. (current_claims * charge)
+    mode: PERCENTAGE
+    percent: 10
     # Change the minimum clearance level needed to claim/un-claim land.
     clearance: 2
     # Change the minimum clearance level needed to un-claim all owned land.
@@ -185,11 +189,11 @@ Clans:
       # {0} = Claim owner
       title: '&3&oOwned land &6{0}'
       sub-title: 'This land is owned by &b{0}'
-      message: '&7You are now entering {0}''s land'
+      message: '&7You are now entering {0}&7''s land'
     wilderness:
       title: 'Leaving &6{0}'
       sub-title: 'Leaving {0}''s land'
-      message: '&7Now leaving {0}''s land'
+      message: '&7Now leaving {0}&7''s land'
 
   #################################
   ##                             ##
@@ -302,10 +306,11 @@ Clans:
       # If the attacker is in a clan, allow clans to deduct power based off the given information?
       penalize: true
     # Blocked commands while in a war
-    blocked-commands:
-      - 'clan base'
-      - 'spawn'
-      - 'home'
+    blocked-commands: [ "clan base", "spawn", "home" ]
+    # NEW! Configure extra win/loss power rewards.
+    conclusion:
+      winning: 0.0
+      losing: 1.5
     # Change the max amount of clans allowed within a clan war. Hard-cap = 4
     max-clans: 2
     # The amount of members queued required to start a war.
@@ -339,10 +344,14 @@ Formatting:
   #
   # If you are wanting to convert your in game data first go in game, use '/cla copy' after you do that
   # bring your server to a complete stop then change this value to JSON. After doing that delete the old yml files
-  # and start your server! (Json -> Yaml Coming soon)
+  # and start your server! (Json -> Yaml works now too!)
   #
   # Valid types = [ YAML, JSON ]
   file-type: YAML
+  # Allow the usage of "&" symbols in clan names.
+  symbols: false
+  # Change the return result for null placeholders.
+  empty-placeholder: 'N/A'
   # Allow clans to put prefixes before player names above heads.
   nametag-prefix:
     use: true
@@ -377,6 +386,10 @@ Formatting:
     # Rank presentation style
     # Example w/ WORDLESS: (•❂•) [Test] <Hempfest> Hello world!
     rank-style: WORDLESS
+    # NEW! This option enabled allows you to provide your own custom formatting using placeholders! Customize in the 'Channel' section.
+    # Enabling this option removes the default formatting all together, allowing you to customize your chat similar to a chat control plugin.
+    # Normal placeholders will work from either PlaceholderAPI or Labyrinth such as %player_name% or ones from plugins like ClansPro including %clanspro_clan_name%
+    standalone: false
     Styles:
       Full:
         # Note: Changing these styles will have an effect regardless of rank style.
@@ -432,71 +445,12 @@ Formatting:
 #
 #-------------------------------------------------------------------
 Addon:
-  Stashes:
-    ################################################
-    ##                                            ##
-    ## A private clan inventory with only 9 slots ##
-    ##         Default clearance is 2             ##
-    ##                                            ##
-    ################################################
-    enabled: true
-    clearance: 2
-  Vaults:
-    #######################################################
-    ##                                                   ##
-    ## A virtual clan vault inventory for storing items. ##
-    ##            Default clearance is 1                 ##
-    ##                                                   ##
-    #######################################################
-    enabled: true
-    clearance: 1
-  Borders:
-    ##################################################################
-    ##                                                              ##
-    ## Allows users to see chunk borders in relation to clan status ##
-    ##                                                              ##
-    ##################################################################
-    enabled: true
-  Kingdoms:
-    ###########################################################################
-    ##                                                                       ##
-    ## Kingdoms is a progression tracking feature with rewarding attributes  ##
-    ##                                                                       ##
-    ###########################################################################
-    enabled: false
-    required-creation-power: 180.00
-    roundtable:
-      # The consistent name of the hierarchy of clan users.
-      name: 'Roundtable'
-      # Kingdoms has a stacked permissions system for the roundtable only.
-      # Kingdoms by themselves simply follow normal clan permissions.
-      perms:
-        # 4 = HIGHEST
-        # 3 = HIGHER
-        # 2 = HIGH
-        # 1 = LOW
-        name-change: 2
-        invite: 3
-        promote: 4
-        demote: 4
-        kick: 4
-  Map:
-    #####################################################
-    ##                                                 ##
-    ##        An ms5984 (Regurgitator) original        ##
-    ##   Map surrounding chunks around you and display ##
-    ##          information for them in chat.          ##
-    ##                                                 ##
-    #####################################################
-    # NEW feature by Hempfest, enhances interaction with map symbols.
-    enhanced: true
-    enabled: true
+  ##############################################################
+  ##                                                          ##
+  ## Requires Vault or Enterprise. Place bounties on players! ##
+  ##                                                          ##
+  ##############################################################
   Bounty:
-    ##############################################################
-    ##                                                          ##
-    ## Requires Vault or Enterprise. Place bounties on players! ##
-    ##                                                          ##
-    ##############################################################
     enabled: true
     settings:
       # Choose where the rewarded money gets sent. To the killer or the killers clan?
@@ -511,11 +465,88 @@ Addon:
       called-message: '&6{PLAYER} &7from clan {CLAN} put a bounty on {TARGET} for &6&l$&e{BOUNTY}'
       # The message broadcast when a players bounty gets collected.
       defeat-message: '&c&o{KILLER} from clan {KILLER_CLAN} collected the &6${BOUNTY} &c&obounty for killing {PLAYER}'
+  ##################################################################
+  ##                                                              ##
+  ## Allows users to see chunk borders in relation to clan status ##
+  ##                                                              ##
+  ##################################################################
+  Borders:
+    enabled: true
+  #####################################################
+  ##                                                 ##
+  ##        An ms5984 (Regurgitator) original        ##
+  ##   Map surrounding chunks around you and display ##
+  ##          information for them in chat.          ##
+  ##                                                 ##
+  #####################################################
+  Map:
+    # NEW feature by Hempfest, enhances interaction with map symbols.
+    enhanced: true
+    enabled: true
+  ###########################################################################
+  ##                                                                       ##
+  ## Kingdoms is a progression tracking feature with rewarding attributes  ##
+  ##                                                                       ##
+  ###########################################################################
+  Kingdoms:
+    enabled: false
+    required-creation-power: 180.00
+    roundtable:
+      # The consistent name of the hierarchy of clan users.
+      name: 'Roundtable'
+      # The amount of clan power required to start the roundtable.
+      required-power: 10000.00
+      perms:
+        name-change: 1
+        invite: 2
+        promote: 3
+        demote: 3
+        kick: 3
+  ################################################
+  ##                                            ##
+  ## A private clan inventory with only 9 slots ##
+  ##         Default clearance is 2             ##
+  ##                                            ##
+  ################################################
+  Stashes:
+    enabled: true
+    clearance: 2
+  ######################################################
+  ##                                                  ##
+  ## A good additive to kingdoms, bringing back some  ##
+  ##    early clans free stuff, adds classes with     ##
+  ##                  abilities.                      ##
+  ##                                                  ##
+  ######################################################
+  Traits:
+    enabled: false
+    abilities:
+      PICK_POCKET:
+        # Add entities you dont want to have loot.
+        entity-blacklist: [ "PIG", "COW", "SHEEP" ]
+      FULL_STRENGTH:
+        # Change the cooldown time for the full strength ability in seconds.
+        cooldown: 10
+      SUMMON_WOLVES:
+        # Change the max amount of personal wolves allowed in a world at a single time.
+        max: 12
+      SELECTIVE_KILL:
+        # Change the amount of damage dealt on a selective kill ability cast.
+        damage: 7.0
+  #######################################################
+  ##                                                   ##
+  ## A virtual clan vault inventory for storing items. ##
+  ##            Default clearance is 1                 ##
+  ##                                                   ##
+  #######################################################
+  Vaults:
+    enabled: true
+    clearance: 1
 ##------------------------
 ## -- DO NOT EDIT BELOW --
 # Authors: Hempfest, ms5984
 ##------------------------
-Version: 1.3.5
+Version: 1.3.9
 
 
 ## MESSAGES.yml
@@ -523,150 +554,164 @@ Version: 1.3.5
 #==================================================#
 ##  ██╗  ██╗███████╗██╗     ██████╗
 ##  ██║  ██║██╔════╝██║     ██╔══██╗
-##  ███████║█████╗  ██║     ██████╔╝  v[1.3.5]
+##  ███████║█████╗  ██║     ██████╔╝
 ##  ██╔══██║██╔══╝  ██║     ██╔═══╝
 ##  ██║  ██║███████╗███████╗██║
 ##  ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝
 # Auto-translation can only happen with the help of you guys!
 # If you want the ability to simply type a command to translate to your
 # desired language each update, turn in your already translated language files!
+#
+# Newly improved permission handling for functions in 1.3.9+
+# clanspro.* = New wildcard permission for giving access to all functions (Including admin functions).
+# clanspro.admin.* = New wildcard permission for giving access to all admin related functions.
+# clanspro.ally.* = New wildcard permission for giving access to all alliance related functions.
+# clanspro.enemy.* = New wildcard permission for giving access to all enemy related functions.
+# clanspro.bank.* = New wildcard permission for giving access to all bank related functions.
+# clanspro.use.* = New wildcard permission for giving access to all normal non admin related functions.
+#
+# Command configurations now have a {label} placeholder, make sure to use it for fluidity when using the command.
 #==================================================#
-Title: '&r- Command help. (&7/clan #page&r)'
+Title: '&r- Command help. (&7{label} help #page&r)'
 Border: '&7&m▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
 Lines: 5
 Commands:
-  # Base command permission is "clanspro" add "clanspro." + your.permission when assigning permissions to players/groups.
+  # Make sure users have access to the base permission "clanspro" if allotting only specific permissions.
+  # When you give access to individual perms use "clanspro.your.configured.nodename"
   create:
-    text: '&7|&e) &6/clan &fcreate <&7clanName&f> <&7password&f>'
+    text: '&7|&e) &6{label} &fcreate <&7clanName&f> <&7password&f>'
     permission: 'create'
   password:
-    text: '&7|&e) &6/clan &fpassword <&7newPassword&f>'
+    text: '&7|&e) &6{label} &fpassword <&7newPassword&f>'
     permission: 'password'
   leave:
-    text: '&7|&e) &6/clan &fleave'
+    text: '&7|&e) &6{label} &fleave'
     permission: 'leave'
   join:
-    text: '&7|&e) &6/clan &fjoin <&7clanName&f> | Optional [password]'
+    text: '&7|&e) &6{label} &fjoin <&7clanName&f> | Optional [password]'
     permission: 'join'
   invite:
-    text: '&7|&e) &6/clan &finvite <&7playerName&f>'
+    text: '&7|&e) &6{label} &finvite <&7playerName&f>'
     permission: 'invite'
   block:
-    text: '&7|&e) &6/clan &fblock <&7playerName&f>'
+    text: '&7|&e) &6{label} &fblock <&7playerName&f>'
     permission: 'block'
   permit:
-    text: '&7|&e) &6/clan &fpermit <&7permName&f> <&7level&f>'
+    text: '&7|&e) &6{label} &fpermit <&7permName&f> <&7level&f>'
     permission: 'permit'
   permissions:
-    text: '&7|&e) &6/clan &fpermissions'
+    text: '&7|&e) &6{label} &fpermissions'
     permission: 'permissions'
   kick:
-    text: '&7|&e) &6/clan &fkick <&7playerName&f>'
+    text: '&7|&e) &6{label} &fkick <&7playerName&f>'
     permission: 'kick'
   war:
-    text: '&7|&e) &6/clan &4war'
+    text: '&7|&e) &6{label} &4war'
     permission: 'war'
   forfeit:
-    text: '&7|&e) &6/clan &fforfeit,surrender'
+    text: '&7|&e) &6{label} &fforfeit,surrender'
     permission: 'forfeit'
   truce:
-    text: '&7|&e) &6/clan &ftruce'
+    text: '&7|&e) &6{label} &ftruce'
     permission: 'truce'
   mode:
-    text: '&7|&e) &6/clan &fmode <&apeace&f, &4war&f>'
+    text: '&7|&e) &6{label} &fmode <&apeace&f, &4war&f>'
     permission: 'mode'
   description:
-    text: '&7|&e) &6/clan &fdescription <&7description&f>'
+    text: '&7|&e) &6{label} &fdescription <&7description&f>'
     permission: 'description'
   message:
-    text: '&7|&e) &6/clan &fmessage <&7message&f>'
+    text: '&7|&e) &6{label} &fmessage <&7message&f>'
     permission: 'message'
   players:
-    text: '&7|&e) &6/clan &fplayers <&7#page&f>'
+    text: '&7|&e) &6{label} &fplayers <&7#page&f>'
     permission: 'players'
   bio:
-    text: '&7|&e) &6/clan &fbio'
+    text: '&7|&e) &6{label} &fbio'
     permission: 'bio'
   chat:
-    text: '&7|&e) &6/clan &fchat'
+    text: '&7|&e) &6{label} &fchat'
     permission: 'chat'
   color:
-    text: '&7|&e) &6/clan &fcolor <&7newColor&f>'
+    text: '&7|&e) &6{label} &fcolor <&7newColor&f>'
     permission: 'color'
   info:
-    text: '&7|&e) &6/clan &finfo'
+    text: '&7|&e) &6{label} &finfo'
     permission: 'info'
   info-other:
-    text: '&7|&e) &6/clan &finfo <&7playerName/clanName&f>'
+    text: '&7|&e) &6{label} &finfo <&7playerName/clanName&f>'
     permission: 'info.other'
   promote:
-    text: '&7|&e) &6/clan &fpromote <&7playerName&f>'
+    text: '&7|&e) &6{label} &fpromote <&7playerName&f>'
     permission: 'promote'
   demote:
-    text: '&7|&e) &6/clan &fdemote <&7playerName&f>'
+    text: '&7|&e) &6{label} &fdemote <&7playerName&f>'
     permission: 'demote'
+  teleport:
+    text: '&7|&e) &6{label} &fteleport <&7memberName&f>'
+    permission: 'teleport'
   tag:
-    text: '&7|&e) &6/clan &ftag <&7newTag&f>'
+    text: '&7|&e) &6{label} &ftag <&7newTag&f>'
     permission: 'tag'
   logo:
-    text: '&7|&e) &6/clan &flogo &7| &f[&eedit, apply, save, color, print, redraw&r]'
+    text: '&7|&e) &6{label} &flogo &7| &f[&eedit, apply, save, color, print, redraw&r]'
     permission: 'logo'
   friendlyfire:
-    text: '&7|&e) &6/clan &ffriendlyfire'
+    text: '&7|&e) &6{label} &ffriendlyfire'
     permission: 'friendlyfire'
   nickname:
-    text: '&7|&e) &6/clan &fnickname <&7nickName&f>'
+    text: '&7|&e) &6{label} &fnickname <&7nickName&f>'
     permission: 'nickname'
   display:
-    text: '&7|&e) &6/clan &fdisplay <&7nickName&f>'
+    text: '&7|&e) &6{label} &fdisplay <&7nickName&f>'
     permission: 'display'
   list:
-    text: '&7|&e) &6/clan &flist'
+    text: '&7|&e) &6{label} &flist'
     permission: 'list'
   base:
-    text: '&7|&e) &6/clan &fbase'
+    text: '&7|&e) &6{label} &fbase'
     permission: 'base'
   setbase:
-    text: '&7|&e) &6/clan &fsetbase'
+    text: '&7|&e) &6{label} &fsetbase'
     permission: 'setbase'
   top:
-    text: '&7|&e) &6/clan &ftop'
+    text: '&7|&e) &6{label} &ftop'
     permission: 'top'
   claim:
-    text: '&7|&e) &6/clan &fclaim'
+    text: '&7|&e) &6{label} &fclaim'
     permission: 'claim'
   unclaim:
-    text: '&7|&e) &6/clan &funclaim'
+    text: '&7|&e) &6{label} &funclaim'
     permission: 'unclaim'
   unclaimall:
-    text: '&7|&e) &6/clan &funclaim all'
+    text: '&7|&e) &6{label} &funclaim all'
     permission: 'unclaim.all'
   passowner:
-    text: '&7|&e) &6/clan &fpassowner <&7playerName&f>'
+    text: '&7|&e) &6{label} &fpassowner <&7playerName&f>'
     permission: 'passowner'
   bank:
-    text: '&7|&e) &6/clan &fbank'
+    text: '&7|&e) &6{label} &fbank'
     permission: 'banks.use'
   bank-balance:
-    text: '&7|&e) &6/clan &fbank balance'
+    text: '&7|&e) &6{label} &fbank balance'
     permission: 'banks.use.balance'
   bank-deposit:
-    text: '&7|&e) &6/clan &fbank <&adeposit&f> <&7amount&f>'
+    text: '&7|&e) &6{label} &fbank <&adeposit&f> <&7amount&f>'
     permission: 'banks.use.deposit'
   bank-withdraw:
-    text: '&7|&e) &6/clan &fbank <&cwithdraw&f> <&7amount&f>'
+    text: '&7|&e) &6{label} &fbank <&cwithdraw&f> <&7amount&f>'
     permission: 'banks.use.withdraw'
   ally:
-    text: '&7|&e) &6/clan &fally <&7clanName&f>'
+    text: '&7|&e) &6{label} &fally <&7clanName&f>'
     permission: 'ally'
   removeally:
-    text: '&7|&e) &6/clan &fally <&cremove&f> <&7clanName&f>'
+    text: '&7|&e) &6{label} &fally <&cremove&f> <&7clanName&f>'
     permission: 'ally.remove'
   enemy:
-    text: '&7|&e) &6/clan &fenemy <&7clanName&f>'
+    text: '&7|&e) &6{label} &fenemy <&7clanName&f>'
     permission: 'enemy'
   removeenemy:
-    text: '&7|&e) &6/clan &fenemy <&cremove&f> <&7clanName&f>'
+    text: '&7|&e) &6{label} &fenemy <&cremove&f> <&7clanName&f>'
     permission: 'enemy.remove'
 #=====================================================#
 #  ██╗   ██╗ █████╗ ██╗     ██╗██████╗
@@ -679,12 +724,13 @@ Commands:
 #=====================================================#
 Response:
   creation: '&a&o{0} created a &f{1} &a&oclan &7{2}'
-  deletion: '&c&oClan "{0}" has fallen...'
+  deletion: '&c&oClan "{0}&c&o" has fallen...'
   kick-out: '&e&oPlayer "{0}" was kicked from the clan.'
   kick-in: '&4&o{0} kicked you from the clan.'
   member-join: '&a&oPlayer "{0}" joined the clan.'
   member-leave: '&c&oPlayer "{0}" left the clan.'
-  password-change: '&b&o&nThe clan password has been changed.'
+  clan-status: '&aThe clan status was set to {0}'
+  password-change: '&b&oThe clan password has been changed to &f{0}&b&o.'
   promotion: '&a&oPlayer "{0}" was promoted.'
   demotion: '&d&oPlayer "{0}" was demoted.'
   tag-change: '&b&oThe clan name was changed to {0}'
@@ -696,6 +742,16 @@ Response:
   allies: '&a&oNow allies with clan &f"{0}"&a&o.'
   war-mode: '&4You are now in war mode.'
   nickname: '&3&oChat nickname updated to: &f{0}'
+  invite-out: '&a{0} has invited {1} to the clan.'
+  invite-in:
+    message: '&a{0} invites you to join their clan.'
+    text: '&3|&7> &3Click a button to respond. '
+    accept-button:
+      text: '&8[&aACCEPT&8]'
+      hover: '&6Click to &aaccept &6the request from &2{0}'
+    deny-button:
+      text: '&8[&4DENY&8]'
+      hover: '&6Click to &cdeny &6the request from &2{0}'
   member-bio: '&b&oClan bio has been updated to: &f{0}'
   peace-mode: '&f&oYou are now in peace mode.'
   pass-owner: '&d&lYou have passed ownership to user {0}'
@@ -743,6 +799,7 @@ Response:
   no-removal: '&c&oThis clan initiated you as an &4enemy. &cUnable to pardon.'
   friendly-fire: '&cYou cannot hurt allies!'
   clan-unknown: '&c{0} was not found.'
+  blocked: '&c{0} has you blocked, unable to send invite.'
   clan-neutral: '&c&oYou are not enemies with this clan. Unable to overpower ally claim.'
   clan-not-ready: '&c&oThe other clan hasn''t yet agreed to a full on war.'
   player-unknown: '&cTarget {0} was not found.'
@@ -847,9 +904,859 @@ Response:
 #  ╚██████╔╝╚██████╔╝██║
 #   ╚═════╝  ╚═════╝ ╚═╝
 #==================================#
+# Welcome to the brand new gui configuration section! The top section for the members screen
+# shows documentation on usages. Use it to fully customize 100% of the gui to your liking!! Newly improved!
+# Enable the option below to switch to the new customization format! Its highly recommended you start adjusting as
+# the ability to ignore deep customization will be removed for it will be the sole provider.
+deep-edit: true
+menu:
+  # A roster screen of members for a given clan.
+  # Clan provided placeholders work here:
+  # :member_list:  "Get all members of this clan in string form."
+  # :member_count:  "Get the count of members for this clan"
+  # :clan_name:  "Get the name of the clan."
+  # :clan_color: "Get the starting color for this clan"
+  # :clan_logo:  "Get the clan logo (use for lore)"
+  # :clan_name_colored:  "Get the name of the clan colored"
+  # :clan_nick_name:  "Get the nick name of the clan"
+  # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+  members:
+    # Change the title of the inventory.
+    title: '&3&o:clan_name: members &0&l» &0{0}/{1}'
+    # Change how many rows of inventory space to be used.
+    # Allowed rows are: [ONE, TWO, THREE, FOUR, FIVE, SIX]
+    rows: THREE
+    # Change the type of the inventory.
+    # Allowed types are: [SINGULAR, PAGINATED, PRINTABLE]
+    type: PAGINATED
+    # Set this menu's unique identifier, this option is optional but without it the menu cannot cache itself.
+    id: 'ClansPro::clan_name:-members'
+    # Setup an optional filler item for blank slots. (Comment out or remove to not use)
+    filler:
+      name: ' '
+      locked: true
+      type: stone
+    # Set up an optional border item to use. (Comment out or remove to not use)
+    border:
+      name: ' '
+      locked: true
+      type: glasspane
+    # This section is optional as its only required for use with PAGINATED inventory types. Customize the inventory space into further depth.
+    # Associate provided placeholders work here:
+    # :member_name:  "Get the associates name"
+    # :member_bio:  "Get the associates personal biography"
+    # :member_balance:  "Get the associates money balance"
+    # :member_nick_name:  "Get the associates nickname otherwise returning their normal name"
+    # :member_nick_name_colored:  "Get the associates nickname otherwise returning their normal name, all wrapped in the color of their clan"
+    # :member_rank_full:  "Get the associates rank in full"
+    # :member_rank_wordless:  "Get the associates rank symbol"
+    # :member_list:  "Get all members of this associates clan in string form."
+    # :member_count:  "Get the count of members for this associates clan"
+    # :clan_name:  "Get the name of the clan for this associate."
+    # :clan_name_colored:  "Get the name of the clan for this associate colored"
+    # :clan_logo:  "Get the clan logo (use for lore)"
+    # :clan_nick_name:  "Get the nick name of the clan for this associate"
+    # :clan_nick_name_colored:  "Get the nick name of the clan for this associate colored"
+    # Normal placeholders work here aswell.
+    pagination:
+      # This area lets you customize the name & lore for each given paginated element using custom provided placeholders.
+      name: '&6Member: :member_nick_name_colored:'
+      lore: [ "&f&m,----------", "Click for info on :member_nick_name_colored:.", "&f&m----------" ]
+      # This is optional, it will send the user a message when an item is clicked. (Uncomment to use)
+      ##message: '<:color1:>This is what a gradient color looks like</:color2:>>'
+      # Change the appearance of the item for the UI. This value can either be a valid base64 string, minecraft material or registered labyrinth skull item.
+      # If you use a playerhead or skullitem where associate or player translations occur it will magically replace the steve head with the relative skinned head.
+      type: playerhead
+      # Change the slot of the item, -1 = no specific slot. (Does nothing for paginated)
+      ##slot: -1
+      # Changes the max amount of items that can be displayed per page (Uncomment to change, may add more pages)
+      ##limit: 5
+      # Change whether or not the user can remove the item.
+      locked: true
+      # Force close the inventory when the user clicks an item? (Uncomment to use)
+      #close: true
+      # With this option you can either open another registered menu using its menu id or make the user execute a command
+      open: '/c gui :member_name:'
+      # Here's the reflection magic, define method names to pull results for custom placeholders on known objects.
+      # --------------------------------------------
+      # Clans Pro Example:
+      #
+      # Clan clan = instance;
+      # Clan.Color palette = clan.getPalette();
+      #
+      # The above text is what the api usage would look like but this stuff lets you act like your doing it using bukkit like '.' node separation.
+      #
+      #      Now to pull colors from the palette that you could use below in an allowed circumstance;
+      #        getPalette.toGradient.getStart (Starting hex)
+      #        getPalette.toGradient.getEnd (Ending hex)
+      #
+      # Labyrinth DefaultColor Example:
+      #
+      # DefaultColor color = DefaultColor.MANGO;
+      # String name = color.getName();
+      #
+      #      Now to pull colors codes directly you could use the already configured section below.
+      #
+      # Following basic common sense and wiki available api knowledge you have access to many results.
+      replacements:
+        ':member_kd:': getKD
+        ':clan_starting_color:': getClan.getPalette.getStart
+      # Setup navigation buttons here
+      navigation:
+        next:
+          name: '&cNext'
+          slot: 26
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go to the next page." ]
+        exit:
+          name: '&cExit'
+          slot: 22
+          locked: true
+          open: 'ClansPro:Roster'
+          type: enderpearl
+          lore: [ "&f&oClick to escape." ]
+        previous:
+          name: '&cBack'
+          slot: 18
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go back a page." ]
+    # Add additional items to your menu here. Works on any menu type (Uncomment to use)
+    ##items:
+      #'&6Example Extra Item &f[&7&k420&f]':
+        #slot: 10
+        #locked: true
+        #close: true
+        #type: goldingot
+        #open: /shop
+        #lore: [ "&f&oWaddup du" ]
+          # Optionally add enchantments to your item, unsafe enchantments allowed. (Uncomment to use)
+          # Allowed enchantments are: [PROTECTION_ENVIRONMENTAL, PROTECTION_FIRE, PROTECTION_FALL, PROTECTION_EXPLOSIONS, PROTECTION_PROJECTILE,
+          # OXYGEN, WATER_WORKER, THORNS, DEPTH_STRIDER, FROST_WALKER, BINDING_CURSE, DAMAGE_ALL, DAMAGE_UNDEAD, DAMAGE_ARTHROPODS, KNOCKBACK,
+          # LOOT_BONUS_MOBS, SWEEPING_EDGE, DIG_SPEED, SILK_TOUCH, DURABILITY, LOOT_BONUS_BLOCKS, ARROW_DAMAGE, ARROW_KNOCKBACK, ARROW_FIRE,
+          # ARROW_INFINITE, LUCK, LURE, LOYALTY, IMPALING, RIPTIDE, CHANNELING, MULTISHOT, QUICK_CHARGE, PIERCING, MENDING, VANISHING_CURSE, SOUL_SPEED]
+        #enchantments:
+          #ARROW_DAMAGE: 3
+  # A roster screen of all registered clans.
+  roster:
+    title: '&3&oComplete Roster &0&l» &0{0}/{1}'
+    rows: THREE
+    type: PAGINATED
+    id: 'ClansPro:Roster'
+    # =======================
+    filler:
+      name: ' '
+      locked: true
+      type: stone
+    border:
+      name: ' '
+      locked: true
+      type: glasspane
+    # =======================
+    # Clan provided placeholders work here:
+    # :member_list:  "Get all members of this clan in string form."
+    # :member_count:  "Get the count of members for this clan"
+    # :clan_name:  "Get the name of the clan."
+    # :clan_color: "Get the starting color for this clan"
+    # :clan_logo:  "Get the clan logo (use for lore)"
+    # :clan_name_colored:  "Get the name of the clan colored"
+    # :clan_nick_name:  "Get the nick name of the clan"
+    # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+    pagination:
+      name: '&6Clan: :clan_color::clan_name:'
+      lore: [ "&f&m,----------", "Click for members.", "&f&m----------" ]
+      type: clan
+      locked: true
+      open: 'ClansPro::clan_name:-members'
+      # =========================
+      replacements:
+        ':clan_money:': getBalanceDouble
+      # =========================
+      navigation:
+        next:
+          name: '&cNext'
+          slot: 26
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go to the next page." ]
+        exit:
+          name: '&cExit'
+          slot: 22
+          locked: true
+          open: 'ClansPro:Roster:Select'
+          type: enderpearl
+          lore: [ "&f&oClick to escape." ]
+        previous:
+          name: '&cBack'
+          slot: 18
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go back a page." ]
+  # A roster screen of all registered clans ordered by most power.
+  roster-top:
+    title: '&3&oTop Clans &0&l» &0{0}/{1}'
+    rows: THREE
+    type: PAGINATED
+    id: 'ClansPro:Roster:Top'
+    # =======================
+    filler:
+      name: ' '
+      locked: true
+      type: stone
+    border:
+      name: ' '
+      locked: true
+      type: glasspane
+    # =======================
+    # Clan provided placeholders work here:
+    # :member_list:  "Get all members of this clan in string form."
+    # :member_count:  "Get the count of members for this clan"
+    # :clan_name:  "Get the name of the clan."
+    # :clan_color: "Get the starting color for this clan"
+    # :clan_logo:  "Get the clan logo (use for lore)"
+    # :clan_name_colored:  "Get the name of the clan colored"
+    # :clan_nick_name:  "Get the nick name of the clan"
+    # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+    pagination:
+      name: '&6Clan: :clan_color::clan_name:'
+      lore: [ "&f&m,----------", "Click for members.", "&f&m----------" ]
+      type: clan
+      locked: true
+      open: 'ClansPro::clan_name:-members'
+      # =========================
+      replacements:
+        ':clan_money:': getBalanceDouble
+      # =========================
+      navigation:
+        next:
+          name: '&cNext'
+          slot: 26
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go to the next page." ]
+        exit:
+          name: '&cExit'
+          slot: 22
+          locked: true
+          open: 'ClansPro:Roster:Select'
+          type: enderpearl
+          lore: [ "&f&oClick to escape." ]
+        previous:
+          name: '&cBack'
+          slot: 18
+          locked: true
+          type: enderpearl
+          lore: [ "&f&oClick to go back a page." ]
+  # A roster type selection screen.
+  roster-select:
+    title: '&3Select'
+    rows: ONE
+    type: SINGULAR
+    id: 'ClansPro:Roster:Select'
+    filler:
+      name: ' '
+      locked: true
+      type: ironbars
+    items:
+      '&7[&6Leaderboard&7]':
+        slot: 3
+        locked: true
+        type: goldblock
+        open: 'ClansPro:Roster:Top'
+      '&cBack':
+        slot: 4
+        locked: true
+        type: barrier
+        open: '/clan'
+        lore: ["&cClick to go back a step."]
+      '&7[&bRoster&7]':
+        slot: 5
+        locked: true
+        type: clan
+        open: 'ClansPro:Roster'
+  # A clan associates gui screen. Normal placeholders work here as-well.
+  # Associate provided placeholders work here:
+  # :member_name:  "Get the associates name"
+  # :member_bio:  "Get the associates personal biography"
+  # :member_balance:  "Get the associates money balance"
+  # :member_nick_name:  "Get the associates nickname otherwise returning their normal name"
+  # :member_nick_name_colored:  "Get the associates nickname otherwise returning their normal name, all wrapped in the color of their clan"
+  # :member_rank_full:  "Get the associates rank in full"
+  # :member_rank_wordless:  "Get the associates rank symbol"
+  # :member_list:  "Get all members of this associates clan in string form."
+  # :member_count:  "Get the count of members for this associates clan"
+  # :clan_name:  "Get the name of the clan for this associate."
+  # :clan_name_colored:  "Get the name of the clan for this associate colored"
+  # :clan_nick_name:  "Get the nick name of the clan for this associate"
+  # :clan_logo:  "Get the clan logo (use for lore)"
+  # :clan_nick_name_colored:  "Get the nick name of the clan for this associate colored"
+  # Normal placeholders work here aswell.
+  member:
+    # An optional menu, to use this for this menu use '/c prompt :member_name:' in your open statement.
+    # Associate provided placeholders work here as-well.
+    message:
+      title: 'Message :member_name:'
+      type: PRINTABLE
+      # anvil menus work a tiny bit differently as there is less to customize.
+      item:
+        name: ' '
+        locked: true
+        open: '/tell %player_name% :message:'
+        close: true
+        type: paper
+    title: '%player_name% member info:'
+    rows: THREE
+    type: SINGULAR
+    filler:
+      name: ' '
+      locked: true
+      type: glasspane
+    items:
+      '&6Click to teleport':
+        slot: 4
+        open: '/c tp :member_name:'
+        locked: true
+        type: playerhead
+        lore: [ "&f:member_bio:", "- :member_name:" ]
+      '&6K/D':
+        slot: 10
+        locked: true
+        type: diamondsword
+        lore: [ "&f:member_kd:"]
+      '&6Clan':
+        slot: 13
+        locked: true
+        type: ironchestplate
+        lore: [ "&f:clan_name:" ]
+      '&6Rank':
+        slot: 16
+        locked: true
+        type: goldenpickaxe
+        lore: [ "&f:member_rank_full:" ]
+      '&cBack':
+        slot: 19
+        locked: true
+        type: barrier
+        open: 'ClansPro::clan_name:-members'
+        lore: [ "&c&oClick to go back a step." ]
+      '&9Message':
+        slot: 22
+        locked: true
+        type: book
+        open: '/c prompt :member_name:'
+        lore: [ "&c&oClick to message me." ]
+  # This is the home menu for all the gui. Typing just /clan with no arguments in game leads you here.
+  # Normal placeholders work here.
+  home:
+    # This is an optional sub menu for this menu to use it simply call '/clan bank gui' in your open statement.
+    # Associate provided placeholders work here:
+    # :member_name:  "Get the associates name"
+    # :member_bio:  "Get the associates personal biography"
+    # :member_balance:  "Get the associates money balance"
+    # :member_nick_name:  "Get the associates nickname otherwise returning their normal name"
+    # :member_nick_name_colored:  "Get the associates nickname otherwise returning their normal name, all wrapped in the color of their clan"
+    # :member_rank_full:  "Get the associates rank in full"
+    # :member_rank_wordless:  "Get the associates rank symbol"
+    # :member_list:  "Get all members of this associates clan in string form."
+    # :member_count:  "Get the count of members for this associates clan"
+    # :clan_name:  "Get the name of the clan for this associate."
+    # :clan_name_colored:  "Get the name of the clan for this associate colored"
+    # :clan_logo:  "Get the clan logo (use for lore)"
+    # :clan_nick_name:  "Get the nick name of the clan for this associate"
+    # :clan_nick_name_colored:  "Get the nick name of the clan for this associate colored"
+    # Normal placeholders work here aswell.
+    bank:
+      title: '&6:clan_name: Bank options'
+      rows: THREE
+      type: SINGULAR
+      filler:
+        name: ' '
+        locked: true
+        type: glasspane
+      items:
+        '&a+5':
+          slot: 10
+          lore: ["&fDeposit 5 dollars"]
+          locked: true
+          close: true
+          type: goldingot
+          open: '/clan bank deposit 5'
+        '&a+10':
+          slot: 12
+          lore: [ "&fDeposit 10 dollars" ]
+          locked: true
+          close: true
+          type: goldingot
+          open: '/clan bank deposit 10'
+        '&a+100':
+          slot: 14
+          lore: [ "&fDeposit 100 dollars" ]
+          locked: true
+          close: true
+          type: goldingot
+          open: '/clan bank deposit 100'
+        '&a+500':
+          slot: 16
+          lore: [ "&fDeposit 500 dollars" ]
+          locked: true
+          close: true
+          type: goldingot
+          open: '/clan bank deposit 500'
+    # This is a default sub menu it allows users to control their allies and enemies through gui.
+    # Associate provided placeholders work here:
+    # :member_name:  "Get the associates name"
+    # :member_bio:  "Get the associates personal biography"
+    # :member_balance:  "Get the associates money balance"
+    # :member_nick_name:  "Get the associates nickname otherwise returning their normal name"
+    # :member_nick_name_colored:  "Get the associates nickname otherwise returning their normal name, all wrapped in the color of their clan"
+    # :member_rank_full:  "Get the associates rank in full"
+    # :member_rank_wordless:  "Get the associates rank symbol"
+    # :member_list:  "Get all members of this associates clan in string form."
+    # :member_count:  "Get the count of members for this associates clan"
+    # :clan_name:  "Get the name of the clan for this associate."
+    # :clan_name_colored:  "Get the name of the clan for this associate colored"
+    # :clan_nick_name:  "Get the nick name of the clan for this associate"
+    # :clan_logo:  "Get the clan logo (use for lore)"
+    # :clan_nick_name_colored:  "Get the nick name of the clan for this associate colored"
+    # Normal placeholders work here aswell.
+    relations:
+      # A sub menu for this menu that lists all enemy clans a user has. (/c relations enemies)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      enemy-list:
+        title: '&cEnemies'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&cClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click for members.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: 'ClansPro::clan_name:-members'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      # A sub menu for this menu that lets the user attempt to rival a specified clan. (/c relations enemies add)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      enemy-add:
+        title: '&cAdd new enemy'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&cClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click to rival.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: '/c enemy :clan_name:'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      # A sub menu for this menu that lets the user attempt to neutralize a rivalry. (/c relations enemies remove)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      enemy-remove:
+        title: '&cNeutralize enemy'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&eClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click to un-rival.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: '/c enemy remove :clan_name:'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      # A sub menu for this menu that lists all ally clans a user has. (/c relations allies)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      ally-list:
+        title: '&aAllies'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&aClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click for members.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: 'ClansPro::clan_name:-members'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      # A sub menu for this menu that lets the user request alliance with a specified clan. (/c relations allies add)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      ally-add:
+        title: '&aAdd new ally'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&fClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click to ally.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: '/c ally :clan_name:'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      # A sub menu for this menu that lets the user neutralize an alliance with a specified clan. (/c relations allies remove)
+      # Clan provided placeholders work here:
+      # :member_list:  "Get all members of this clan in string form."
+      # :member_count:  "Get the count of members for this clan"
+      # :clan_name:  "Get the name of the clan."
+      # :clan_color: "Get the starting color for this clan"
+      # :clan_logo:  "Get the clan logo (use for lore)"
+      # :clan_name_colored:  "Get the name of the clan colored"
+      # :clan_nick_name:  "Get the nick name of the clan"
+      # :clan_nick_name_colored:  "Get the nick name of the clan colored"
+      ally-remove:
+        title: '&aNeutralize ally'
+        rows: THREE
+        type: PAGINATED
+        border:
+          name: ' '
+          locked: true
+          type: stone
+        filler:
+          name: ' '
+          locked: true
+          type: glasspane
+        pagination:
+          name: '&eClan: :clan_color::clan_name:'
+          lore: [ "&f&m,----------", "Click to remove ally.", "&f&m----------" ]
+          type: clan
+          locked: true
+          open: '/c ally remove :clan_name:'
+          # =========================
+          replacements:
+            ':clan_money:': getBalanceDouble
+          # =========================
+          navigation:
+            next:
+              name: '&cNext'
+              slot: 26
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go to the next page." ]
+            exit:
+              name: '&cExit'
+              slot: 22
+              locked: true
+              open: '/clan relations'
+              type: enderpearl
+              lore: [ "&f&oClick to escape." ]
+            previous:
+              name: '&cBack'
+              slot: 18
+              locked: true
+              type: enderpearl
+              lore: [ "&f&oClick to go back a page." ]
+      title: '&d&oRelations'
+      rows: THREE
+      type: SINGULAR
+      items:
+        '&aAllies':
+          slot: 9
+          locked: true
+          type: book
+          open: '/c relations allies'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: ["HIDE_ENCHANTS"]
+        '&aAlly +':
+          slot: 11
+          locked: true
+          type: anvil
+          open: '/c relations allies add'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: [ "HIDE_ENCHANTS" ]
+        '&cAlly -':
+          slot: 12
+          locked: true
+          type: anvil
+          open: '/c relations allies remove'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: [ "HIDE_ENCHANTS" ]
+        '&cBack':
+          slot: 13
+          locked: true
+          type: barrier
+          open: '/clan'
+        '&cEnemy +':
+          slot: 14
+          locked: true
+          type: anvil
+          open: '/c relations enemies add'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: [ "HIDE_ENCHANTS" ]
+        '&eEnemy -':
+          slot: 15
+          locked: true
+          type: anvil
+          open: '/c relations enemies remove'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: [ "HIDE_ENCHANTS" ]
+        '&cEnemies':
+          slot: 17
+          locked: true
+          type: book
+          open: '/c relations enemies'
+          enchantments:
+            ARROW_DAMAGE: 2
+          flags: [ "HIDE_ENCHANTS" ]
+    title: 'Hello %player_name%'
+    rows: SIX
+    type: SINGULAR
+    id: 'ClansPro:Home'
+    border:
+      name: ''
+      locked: true
+      type: glasspane
+    items:
+      '&9Ask a question':
+        slot: 10
+        locked: true
+        open: '/c ask'
+        type: bone
+        lore: [ "&fAsk a plugin related question." ]
+      '&6Clan Roster':
+        slot: 13
+        locked: true
+        open: 'ClansPro:Roster:Select'
+        type: goldblock
+        lore: [ "&fView the clan roster." ]
+      '&eCommands':
+        slot: 16
+        locked: true
+        open: '/clan help'
+        close: true
+        type: commandblock
+        lore: [ "&fView all clan commands." ]
+      '&eMy Info':
+        slot: 20
+        locked: true
+        open: '/clan gui %player_name%'
+        close: true
+        type: glasspane
+        lore: [ "&fView your clan info." ]
+      '&6Bank Options':
+        slot: 22
+        locked: true
+        open: '/clan bank gui'
+        close: true
+        type: goldingot
+        lore: [ "&fView clan bank options." ]
+      '&9Clan Relations':
+        slot: 24
+        locked: true
+        open: '/clan relations'
+        close: true
+        type: anvil
+        lore: [ "&fView your clan info." ]
+      '&eClan Vault':
+        slot: 31
+        locked: true
+        open: '/clan vault'
+        close: true
+        type: chest
+        lore: [ "&fView your clan vault." ]
+      '&bClan Chat':
+        slot: 40
+        locked: true
+        open: '/clan chat'
+        close: true
+        type: paper
+        lore: [ "&fChange your clan chat." ]
+
+# The section below will soon be removed as it's replaced with the configuration above.
 # MENU-SIZES: ONE, TWO, THREE, FOUR, FIVE, SIX
 pagination-size: THREE
-
 menu-format:
   home-screen:
     clan_list_button:
