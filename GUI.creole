@@ -31,18 +31,12 @@ For a more in depth explanation to how labyrinths head loading works visit: http
 }
 ```
 
-Once you have your heads configured you can now use them with the GUI!
-
-The default items above are already setup by default like so:
+Once you have your heads configured you can now use them with the GUI! (Basically any place that allows you to setup items. Under the type key just use the name of the custom head.
 
 ```YAML
-menu-items:
-  # Setup custom heads from the "heads.data" file.
-  navigate_left: Left_Button # our left button
-  navigate_right: Right_Button # our right button
-  back: BARRIER
-  top-list: GOLD_BLOCK
-  roster-list: PAPER
-  clan: Clan # Our clan item
-  player: PLAYER_HEAD
+items:
+  'Example':
+     type: Clan
+     locked: true
+     message: '&6It works!'
 ```
