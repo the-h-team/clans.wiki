@@ -4,7 +4,7 @@
         *** [[Land Claiming|https://github.com/the-h-team/ClansPro/wiki/Land-Claiming]]
         *** [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]]
         *** [[PvP Modes|https://github.com/the-h-team/ClansPro/wiki/PvP-Modes]]
-    ** [[Setup]|https://github.com/the-h-team/ClansPro/wiki/Initial-setuphttps://github.com/the-h-team/ClansPro/wiki/Initial-setup]
+    ** [[Setup]|https://github.com/the-h-team/ClansPro/wiki/Initial-setup]
         *** [[Configurable GUI|https://github.com/the-h-team/ClansPro/wiki/GUI]]
         *** [[Multi-world]]
 * Developers
