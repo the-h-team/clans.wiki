@@ -21,8 +21,8 @@
 
 * [[External addons]]
     ** [[Trackers |https://www.spigotmc.org/resources/clans-tracking-player-locating.98359/]]
-    ** [[Tokens [Not Done]|]]
-    ** [[Dice [Not Done]|]]
+    ** [[Tokens |https://www.spigotmc.org/resources/clans-tokens-addon-for-clans-pro.99155/]]
+    ** [[Stands |https://www.spigotmc.org/resources/clans-stands-addon-for-clans-pro.98764/]]
 
 {{https://i.imgur.com/9Tu9JAN.png|}}
 //
