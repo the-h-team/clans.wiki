@@ -11,7 +11,7 @@
 	</repositories>
 ```
 ```XML
-<dependency>
+        <dependency>
 	    <groupId>com.github.the-h-team</groupId>
 	    <artifactId>ClansPro</artifactId>
 	    <version>1.3.9</version>
