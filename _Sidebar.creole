@@ -1,5 +1,5 @@
 **Navigation**
-* [[Plugin users]]
+* Plugin users
     ** [[Introduction|https://github.com/the-h-team/ClansPro/wiki]]
         *** [[Land Claiming|https://github.com/the-h-team/ClansPro/wiki/Land-Claiming]]
         *** [[Included Addons|https://github.com/the-h-team/ClansPro/wiki#included-addons]]
@@ -7,7 +7,8 @@
     ** [[Setup]]
         *** [[Configurable GUI|https://github.com/the-h-team/ClansPro/wiki/GUI]]
         *** [[Multi-world]]
-* [[Developers|https://github.com/the-h-team/ClansPro/wiki/Development]]
+* Developers
+    ** [[Getting Started|https://github.com/the-h-team/ClansPro/wiki/Getting-Started]]
     ** [[Addon Creation|https://github.com/the-h-team/ClansPro/wiki/Initializing-a-Clans-Addon]]
     ** [[Clan Building|https://github.com/the-h-team/ClansPro/wiki/Clan-Blueprints]]
     ** [[Cooldowns|https://github.com/the-h-team/ClansPro/wiki/Cooldowns]]
