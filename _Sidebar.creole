@@ -19,8 +19,16 @@
       *** [[Player|https://github.com/the-h-team/ClansPro/wiki/Event-List#player-events]]
       *** [[Insignia|https://github.com/the-h-team/ClansPro/wiki/Event-List#insignia-events]]
       *** [[Associate|https://github.com/the-h-team/ClansPro/wiki/Event-List#associate-events]]
-
-* [[External addons]]
+* Internal addons
+    *** [[Banks|https://github.com/the-h-team/ClansPro/wiki/Banks]]
+    *** [[Borders|https://github.com/the-h-team/ClansPro/wiki/Borders]]
+    *** [[Bounty|https://github.com/the-h-team/ClansPro/wiki/Bounty]]
+    *** [[Dynmap|https://github.com/the-h-team/ClansPro/wiki/Dynmap]]
+    *** [[Stashes|https://github.com/the-h-team/ClansPro/wiki/Stashes]]
+    *** [[Vaults|https://github.com/the-h-team/ClansPro/wiki/Vaults]]
+    *** [[Kingdoms|https://github.com/the-h-team/ClansPro/wiki/Kingdoms]]
+    *** [[Map|https://github.com/the-h-team/ClansPro/wiki/Map]]
+* External addons
     ** [[Trackers |https://www.spigotmc.org/resources/clans-tracking-player-locating.98359/]]
     ** [[Tokens |https://www.spigotmc.org/resources/clans-tokens-addon-for-clans-pro.99155/]]
     ** [[Stands |https://www.spigotmc.org/resources/clans-stands-addon-for-clans-pro.98764/]]
