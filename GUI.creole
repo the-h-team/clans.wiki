@@ -40,3 +40,23 @@ items:
      locked: true
      message: '&6It works!'
 ```
+
+=== 1.3.9+ ===
+In the latest updates clans pro now offers full gui customization. You can change how each of the accessible menus look and act.
+There will be later on a deep explanation on how things such as custom placeholders work, for now here is a rundown on basics.
+
+There are 3 types of usable menus that are internally baked using a newer api called Docket, they allow the transformation of configuration nodes into fully functional menus, they only need to be loaded. Starting with the most commonly used menu is `SINGULAR` this menu doesn't (unless code provided) have placeholder provision. It just like all menu types (excluding `PRINTABLE`) can have a filler element, border element & items added.
+```YAML
+filler:
+  type: Clan
+  locked: true
+  name: ' '
+```
+Notice the options I include with each item customized, locked means when you click on said item it wont let the player remove it from the inventory. `name` is an option that can go with **ANY** item edit. Allowing you to set an item name & **lore** as-well is only part of it, as noticed from above you can make the system message the player when the item is clicked, you can make it make the player run a command with the `open` option or use it to open another registered menu via ID, you can make it force close the current inventory for the player with `close`, assign a specific slot to it using `slot` and even add enchantments using `enchantments` option!
+
+```YAML
+slot: 13
+type: bow
+enchantments:
+  ARROW_DAMAGE: 3
+```
