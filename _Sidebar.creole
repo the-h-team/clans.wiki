@@ -6,7 +6,6 @@
         *** [[PvP Modes|https://github.com/the-h-team/ClansPro/wiki/PvP-Modes]]
     ** [[Setup|https://github.com/the-h-team/ClansPro/wiki/Initial-setup]]
         *** [[Configurable GUI|https://github.com/the-h-team/ClansPro/wiki/GUI]]
-        *** [[Multi-world]]
 * Developers
     ** [[Getting Started|https://github.com/the-h-team/ClansPro/wiki/Getting-Started]]
     ** [[Addon Creation|https://github.com/the-h-team/ClansPro/wiki/Initializing-a-Clans-Addon]]
