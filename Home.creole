@@ -23,8 +23,7 @@ ClansPro is a premium alternative to Factions with unique clan features & chunk 
 | [[Placeholders|Variables]] | Placeholders are great c: |
 
 === Supported Region Plugins ===
-* [[WorldGuard|https://dev.bukkit.org/projects/worldguard]]
-* [[GriefPrevention|https://www.spigotmc.org/resources/griefprevention.1884/]]
+All unless tested otherwise.
 === Included Addons === 
 * [[Banks|Banks]]
 * [[Bounty|Bounty]]
