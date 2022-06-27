@@ -1,1 +1,7 @@
 === Dynmap Support ===
+No configuration is needed with this addon.
+If dynmap is detected it will auto-load.
+
+Commands for showing claims on the map are -
+
+**This section will need to be configured, when clans underwent a command infrastructure change the dynmap command override no longer worked the same and required its own transition with arguments. This will be resolved in 1.4.0**
