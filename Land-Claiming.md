@@ -9,6 +9,7 @@ You can configure claim dependency allotting clans more or less on their claim c
 You can allot a specific limit of clan claims to each user or groups using permission nodes.
 This 'limit' is the total amount of claims the clan can actually claim, it doesnt give them extra claims on their claim max but rather increases the overall amount of land they can own.
 With this even the weakest link of a clan can provide land for the group if in the right position.
+Example: `clanspro.claim.100` given to group default means that rank can claim no more than 100 claims.
 
 ## Flags
 With the latest versions 1.3.1+ there are now flags for claims which act as property management for things such as enabling / disabling custom claim titles, blocking explosives from destroying your land or various other things available and soon to come.
