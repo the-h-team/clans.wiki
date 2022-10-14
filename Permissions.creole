@@ -13,6 +13,7 @@ This permission is for enabling the ability for clan owners to make their clans 
 This permission allows players to leave the current clan they are in.
 
 === clans.logo ===
+# Pro only
 **Syntax:** {{{/clan logo}}}\\
 **Sub-commands:** {{{"edit", "apply", "upload", "color", "redraw", "share", "browse", "carriers"}}}\\
 This permission allows players to leave the current clan they are in.
@@ -95,6 +96,7 @@ This permission allows players to demote a member in their clan, essentially bum
 This permission allows players change the name of their clan altogether.
 
 === clans.display ===
+# Pro only
 **Syntax:** {{{/clan display <Display Tag>}}}\\
 This permission allows players to change the display name of their clan, used in things like chat channels and placeholder rich areas.
 
