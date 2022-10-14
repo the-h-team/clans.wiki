@@ -1,139 +1,175 @@
 == Permissions List ==
 
-=== clanspro.create ===
+=== clans.create ===
 **Syntax:** {{{/clan create <clanName> | <password>}}}\\
 This permission allows players to create clans.
 
-=== clanspro.password ===
+=== clans.password ===
 **Syntax:** {{{/clan password <newPass>}}}\\
 This permission is for enabling the ability for clan owners to make their clans join-able with a password
 
-=== clanspro.leave ===
+=== clans.leave ===
 **Syntax:** {{{/clan leave}}}\\
 This permission allows players to leave the current clan they are in.
 
-=== clanspro.join ===
+=== clans.logo ===
+**Syntax:** {{{/clan logo}}}\\
+**Sub-commands:** {{{"edit", "apply", "upload", "color", "redraw", "share", "browse", "carriers"}}}\\
+This permission allows players to leave the current clan they are in.
+
+=== clans.join ===
 **Syntax:** {{{/clan join <clanName>}}}\\
 This permission allows players to join.
 
-=== clanspro.invite ===
+=== clans.invite ===
 **Syntax:** {{{/clan invite <playerName>}}}\\
 This permission allows clans members to invite other players. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.block ===
+=== clans.block ===
 **Syntax:** {{{/clan block <playerName>}}}\\
 This permission allows players to block a person from spamming them with clan invites. The block feature resets each server restart and does not remember who got blocked.
 
-=== clanspro.kick===
+=== clans.kick===
 **Syntax:** {{{/clan kick <playerName>}}}\\
 This permission allows clan members to kick members from clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.war ===
+=== clans.war ===
 **Syntax:** {{{/clan war <clanName> | <seconds>}}}\\
 This permission puts a clan into war with another clan as long as they're mode inst in peace. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.peace ===
+=== clans.peace ===
 **Syntax:** {{{/clan peace}}}\\
 This permission allows clan to set the clan mode to peace. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.mode===
+=== clans.mode===
 **Syntax:** {{{/clan <peace, war>}}}\\
 This permission allows clan to set the clan modes. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.forfeit ===
+=== clans.forfeit ===
 **Syntax:** {{{/clan forfeit}}}\\
-This permission allows clan clan to forfeit.
+This permission allows a player to vote to forfeit in a clan war.
 
-=== clanspro.description===
+=== clans.description===
 **Syntax:** {{{/clan description <newDesc>}}}\\ 
-This permission allows clan members to set the description for the clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
+This permission allows players to set the description for the clan. (Dependent on the configured **clearance section** of the [[Configs|Configs]])
 
-=== clanspro.message ===
+=== clans.message ===
 **Syntax:** {{{/clan message <newMessage>}}}\\
+This permission allows players to broadcast a clan private message in chat.
 
-=== clanspro.players ===
+=== clans.players ===
 **Syntax:** {{{/clan players <#page>}}}\\
+This permission allows players to view a list of all online players and shows whether they're in a clan or not.
 
-=== clanspro.bio ===
+=== clans.bio ===
 **Syntax:** {{{/clan bio}}}\\
+This permission allows players to change their clan bio.
 
-=== clanspro.chat ===
+=== clans.chat ===
 **Syntax:** {{{/clan chat}}}\\
+This permission allows players to switch between clan chat channels.
 
-=== clanspro.color ===
-**Syntax:** {{{/clan color <newColor>}}}\\
+=== clans.color ===
+**Free Syntax:** {{{/clan color (<colorCode> | [hexCode])}}}\\
+**Pro Syntax:** {{{/clan color (<colorCode> | [hexCode]) | [hexCode] [anotherHexCode]}}}\\
+This permission allows players to change the color of their clan.
 
-=== clanspro.info ===
+=== clans.info ===
 **Syntax:** {{{/clan info}}}\\
+This permission allows players to view their clan's info.
 
-=== clanspro.info.other ===
-**Syntax:** {{{/clan info <clanName>}}}\\
+=== clans.info.other ===
+**Syntax:** {{{/clan info <clanName> | [playerName]}}}\\
+This permission allows players to view clan info of another clan or player
 
-=== clanspro.info.other ===
-**Syntax:** {{{/clan info <playerName>}}}\\
-
-=== clanspro.promote ===
+=== clans.promote ===
 **Syntax:** {{{/clan promote <playerName>}}}\\
+This permission allows players to promote a member in their clan, essentially bumping them up a tier (until they are max rank)
 
-=== clanspro.demote ===
+=== clans.demote ===
 **Syntax:** {{{/clan demote}}}\\
+This permission allows players to demote a member in their clan, essentially bumping them down a tier (until they are min rank)
 
-=== clanspro.tag ===
-**Syntax:** {{{/clan tag <newTag>}}}\\
+=== clans.tag ===
+**Syntax:** {{{/clan tag <newName>}}}\\
+This permission allows players change the name of their clan altogether.
 
-=== clanspro.friendlyfire ===
+=== clans.display ===
+**Syntax:** {{{/clan display <Display Tag>}}}\\
+This permission allows players to change the display name of their clan, used in things like chat channels and placeholder rich areas.
+
+=== clans.friendlyfire ===
 **Syntax:** {{{/clan friendlyfire}}}\\
+This permission allows players to switch friendly fire mode for the clan, essentially toggling clan member pvp.
 
-=== clanspro.nickname ===
+=== clans.nickname ===
 **Syntax:** {{{/clan nickname <newNick>}}}\\
+This permission allows players to change their chat channel nickname (can effect placeholder rich areas if used)
 
-=== clanspro.list ===
+=== clans.list ===
 **Syntax:** {{{/clan list}}}\\
+This permission allows players to view a list of clans by name.
 
-=== clanspro.base ===
+=== clans.base ===
 **Syntax:** {{{/clan base}}}\\
+This permission allows players to teleport to the clan base.
 
-=== clanspro.setbase ===
+=== clans.setbase ===
 **Syntax:** {{{/clan setbase}}}\\
+This permission allows players to update the location for the clan base.
 
-=== clanspro.top ===
+=== clans.top ===
 **Syntax:** {{{/clan top}}}\\
+This permission allows players view a list of clans by top category [money, power, kd, wins]
 
-=== clanspro.claim ===
+=== clans.claim ===
 **Syntax:** {{{/clan claim}}}\\
+**Sub-commands:** {{{"flags", "list", "enter-title", "enter-sub-title", "leave-title", "leave-sub-title"}}}\\
+This permission allows players to claim chunks of clan land.
 
-=== clanspro.unclaim ===
+=== clans.unclaim ===
 **Syntax:** {{{/clan unclaim}}}\\
+This permission allows players to un-claim chunks of clan land.
 
-=== clanspro.unclaim.all ===
+=== clans.unclaim.all ===
 **Syntax:** {{{/clan unclaim all}}}\\
+This permission allows players to un-claim all of their own clan land.
 
-=== clanspro.passowner ===
+=== clans.passowner ===
 **Syntax:** {{{/clan passowner <playerName>}}}\\
+This permission allows a clan owner to pass ownership to another clan member.
 
-=== clanspro.banks.use ===
+=== clans.banks.use ===
 **Syntax:** {{{/clan bank}}}\\
+This permission allows players to view the clan bank command list.
 
-=== clanspro.banks ===
+=== clans.banks ===
 **Syntax:** {{{/clan bank balance}}}\\
+This permission allows players to view their clan bank balance.
 
-=== clanspro.banks.deposit ===
+=== clans.banks.deposit ===
 **Syntax:** {{{/clan bank <deposit>}}}\\
+This permission allows players to deposit personal money into their clan bank balance.
 
-=== clanspro.banks.withdraw ===
+=== clans.banks.withdraw ===
 **Syntax:** {{{/clan bank <withdraw>}}}\\
+This permission allows players to withdraw money from their clan bank balance.
 
-=== clanspro.ally ===
+=== clans.ally ===
 **Syntax:** {{{/clan ally <clanName>}}}\\
+This permission allows players to attempt or accept alliance with another clan.
 
-=== clanspro.ally.remove
+=== clans.ally.remove
 **Syntax:** {{{/clan ally <remove> <clanName>}}}\\
+This permission allows players to remove an alliance with a clan.
 
-=== clanspro.enemy ===
+=== clans.enemy ===
 **Syntax:** {{{/clan enemy}}}\\
+This permission allows players to enemy another clan.
 
-=== clanspro.enemy.remove ===
+=== clans.enemy.remove ===
 **Syntax:** {{{/clan enemy <remove> <clanName>}}}\\
+This permission allows players to be neutral with another clan if they have initiated rivalry
 
 == These commands don't have perms ==
 
