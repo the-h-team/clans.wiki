@@ -1,5 +1,7 @@
 == Permissions List ==
 
+The permission nodes are actually 'clanspro.nodehere' right now 'clans.node' is what the new update will make them. So for 1.4.3 use clanspro.node
+
 === clans.create ===
 **Syntax:** {{{/clan create <clanName> | <password>}}}\\
 This permission allows players to create clans.
